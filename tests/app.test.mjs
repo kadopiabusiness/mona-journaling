@@ -56,3 +56,5 @@ test('زنجیره: روز استراحت زنجیره را نمی‌شکند، 
 test('خروجی CSV فرمول اجرا نمی‌کند',()=>{const a=onboard(load());a.run("put('en-1',{ts:Date.now(),mood:3,acts:[],note:'=1+1',grat:[]})");assert.ok(a.run('csvText()').includes("'=1+1"))});
 
 test('همه‌ی تب‌ها برای کاربر تازه و کاربر قدیمی باز می‌شوند',()=>{for(const a of [onboard(load()),load({[KEY]:JSON.stringify([['settings',{custom:[],tplVer:3}],['d-2026-12-01',{note:'متن'}]])})])a.run('todayView();feedView();bucketView();habitsView();monthView();statsView();fMode="cal";feedView()')});
+test('وعده‌های ذخیره‌شده‌ی روز بدون فایل برنامه هم دیده می‌شوند',()=>{const a=load({[KEY]:JSON.stringify([['settings',{custom:[],tplVer:8}],['d-2026-12-15',{plan:[{id:'i0715b',t:'07:15',e:'🍳',l:'صبحانه: تست و موز',c:'food',h:'',n:'',mk:'b',lbase:'صبحانه'}]}]])});
+  assert.equal(a.run("planFor('2026-12-15').filter(x=>x.mk).map(x=>x.l).join()"),'صبحانه: تست و موز')});
