@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'fonts/**', 'icons/**', 'android/**', '.github/workflows/apk.yml']
+    paths: ['index.html', 'copy.fa.js', 'js/**', 'css/**', 'fonts/**', 'icons/**', 'android/**', '.github/workflows/apk.yml']
   workflow_dispatch:
 
 permissions:
@@ -14,6 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Test the web app
+        run: |
+          python3 tools/fix-svg.py
+          node tools/sw-files.cjs --check
+          node --test tests/*.test.mjs
 
       - name: Check signing secrets
         env:
@@ -38,7 +48,7 @@ jobs:
       - name: Copy the web app into the APK
         run: |
           mkdir -p android/app/src/main/assets/www
-          cp -r index.html copy.fa.js fonts icons android/app/src/main/assets/www/
+          cp -r index.html copy.fa.js js css fonts icons android/app/src/main/assets/www/
 
       - name: Build signed APK
         env:
@@ -51,7 +61,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk mona-journal.apk
-          gh release create "v1.0.${{ github.run_number }}" mona-journal.apk \
-            --title "ژورنال مونا ۱.۰.${{ github.run_number }}" \
-            --notes "نصب یا آپدیت نسخه‌ی اندروید: فایل mona-journal.apk را روی گوشی دانلود و باز کن. داده‌های قبلی پاک نمی‌شوند. نسخه‌ی وب (PWA) جداست و راهنمایش در README آمده است." --latest
+          cp android/app/build/outputs/apk/release/app-release.apk ruznegar.apk
+          gh release create "v1.1.${{ github.run_number }}" ruznegar.apk \
+            --title "روزنگار ۱.۱.${{ github.run_number }}" \
+            --notes "نصب یا آپدیت نسخه‌ی اندروید: فایل ruznegar.apk را روی گوشی دانلود و باز کن. داده‌های قبلی پاک نمی‌شوند. نسخه‌ی وب (PWA) جداست و راهنمایش در README آمده است." --latest

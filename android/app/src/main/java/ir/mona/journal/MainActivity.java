@@ -78,8 +78,11 @@ public class MainActivity extends Activity {
                 try {
                     Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                     i.addCategory(Intent.CATEGORY_OPENABLE);
-                    i.setType("*/*");
-                    startActivityForResult(Intent.createChooser(i, "انتخاب فایل پشتیبان"), FILE_REQ);
+                    boolean img = false;
+                    if (p.getAcceptTypes() != null)
+                        for (String t : p.getAcceptTypes()) if (t != null && t.startsWith("image/")) img = true;
+                    i.setType(img ? "image/*" : "*/*");
+                    startActivityForResult(Intent.createChooser(i, img ? "انتخاب عکس" : "انتخاب فایل"), FILE_REQ);
                 } catch (Exception e) {
                     fileCb = null;
                     return false;
@@ -117,6 +120,14 @@ public class MainActivity extends Activity {
         else super.onBackPressed();
     }
 
+    /** Without the right type, Android adds ".json" to the end of .html, .csv and .txt names. */
+    static String mime(String name) {
+        if (name.endsWith(".html")) return "text/html";
+        if (name.endsWith(".csv")) return "text/csv";
+        if (name.endsWith(".txt")) return "text/plain";
+        return "application/json";
+    }
+
     /** Called from the page as window.Android.* */
     class Bridge {
         @JavascriptInterface
@@ -124,8 +135,8 @@ public class MainActivity extends Activity {
             try {
                 ContentValues cv = new ContentValues();
                 cv.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
-                cv.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                cv.put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/MonaJournal");
+                cv.put(MediaStore.MediaColumns.MIME_TYPE, mime(name));
+                cv.put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/Ruznegar");
                 Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
                 if (u == null) return false;
                 try (OutputStream o = getContentResolver().openOutputStream(u)) {
@@ -183,6 +194,12 @@ public class MainActivity extends Activity {
         public void openNotifSettings() {
             runOnUiThread(() -> startActivity(new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                     .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName())));
+        }
+
+        /** keeps the screen on during a focus session */
+        @JavascriptInterface
+        public void keepAwake(boolean on) {
+            runOnUiThread(() -> web.setKeepScreenOn(on));
         }
 
         @JavascriptInterface

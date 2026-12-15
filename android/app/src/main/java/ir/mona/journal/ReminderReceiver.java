@@ -55,10 +55,14 @@ public class ReminderReceiver extends BroadcastReceiver {
         PendingIntent pi = PendingIntent.getActivity(c, 1000 + id, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         Notification.Builder b = new Notification.Builder(c, wake ? CH_WAKE : CH_REM)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle(title == null ? "ژورنال مونا" : title)
+                .setContentTitle(title == null ? "روزنگار" : title)
                 .setContentText(body)
                 .setStyle(new Notification.BigTextStyle().bigText(body))
-                .setColor(0xFF7C3AED)
+                .setColor(0xFF24306B)
+                // the lock screen shows only the app name, not the text of the plan
+                .setVisibility(Notification.VISIBILITY_PRIVATE)
+                .setPublicVersion(new Notification.Builder(c, wake ? CH_WAKE : CH_REM)
+                        .setSmallIcon(R.drawable.ic_stat).setContentTitle("روزنگار").setContentText("یک یادآور داری").build())
                 .setCategory(Notification.CATEGORY_ALARM)
                 .setContentIntent(pi)
                 .setAutoCancel(true);

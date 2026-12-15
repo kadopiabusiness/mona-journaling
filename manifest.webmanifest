@@ -1,7 +1,7 @@
 {
-  "name": "ژورنال روزانه مونا",
-  "short_name": "ژورنال مونا",
-  "description": "حال، خواب، برنامه و عادت‌های روزانه",
+  "name": "روزنگار: ژورنال و عادت‌ها",
+  "short_name": "روزنگار",
+  "description": "ژورنال، ثبت حال و خواب، برنامه‌ی روز و عادت‌ها. بدون حساب کاربری و بدون اینترنت.",
   "lang": "fa",
   "dir": "rtl",
   "id": "./",
@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7f3ff",
-  "theme_color": "#7c3aed",
+  "background_color": "#f5f6fa",
+  "theme_color": "#24306b",
   "categories": ["lifestyle", "health", "productivity"],
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
