@@ -350,6 +350,7 @@ nav button[aria-pressed=true]{color:var(--ink);font-weight:800}
 .chakbody .di{background:color-mix(in srgb,var(--c) 14%,transparent)}
 .chak .dr:first-child{border-top:0}
 .hint{font-size:12px;color:var(--soft);margin:8px 2px 0}
+details.chak{background:color-mix(in srgb,var(--cc) 8%,var(--card));border-color:color-mix(in srgb,var(--cc) 35%,var(--line))}details.chak .st b{color:color-mix(in srgb,var(--cc) 70%,var(--ink))}
 </style>
 </head>
 <body>
@@ -644,7 +645,7 @@ function checkinCard(k,d){
 function weekCard(k){const w=weekStartOf(k),l=bucket().filter(x=>x.wk===w&&!placed(x)&&!bDone(x));if(!l.length)return'';
   return`<div class="card"><h2>📌 برای این هفته</h2>${l.map(it=>`<div class="bk" style="background:var(--chip)"><button class="t" data-bopen="${it.id}">${it.e} ${esc(it.t)}</button><button class="go" data-bopen="${it.id}">📅 بچین</button></div>`).join('')}</div>`}
 function chakraCard(k){const c=CHAKRA[wdOf(k)],r=(l,v)=>v?`<div class="dr"><span class="di">${l[0]}</span><div><small>${l[1]}</small><p>${esc(v)}</p></div></div>`:'';
-  return`<details class="card acc chak"><summary><span class="sw" style="--c:${c.col}" aria-hidden="true"></span><div class="st"><b>${c.e} چاکرای ${c.n} · ${c.cn}</b><small>مانترا ${esc(c.m)} · «${esc(c.sl)}»</small></div><span class="chev" aria-hidden="true"></span></summary>
+  return`<details class="card acc chak" style="--cc:${c.col}"><summary><span class="sw" style="--c:${c.col}" aria-hidden="true"></span><div class="st"><b>${c.e} چاکرای ${c.n} · ${c.cn}</b><small>مانترا ${esc(c.m)} · «${esc(c.sl)}»</small></div><span class="chev" aria-hidden="true"></span></summary>
    <div class="chakbody" style="--c:${c.col}">${r(['🧘‍♀️','آسانا'],c.a)}${r(['✨','کارهای امروز'],c.d)}${r(['🍎','خوراکی هم‌رنگ'],c.f)}${r(['🌸','رایحه'],c.sc)}${r(['💎','سنگ'],c.st)}${r(['🌊','عنصر'],c.el)}${r(['🗣️','سوتراها'],c.s)}${r(['🙏','هوئوپونوپونو'],c.h)}</div></details>`}
 function mealCard(k,plan){const ml=MEALS[wdOf(k)],items=plan.filter(x=>x.c==='food'&&!/زنجبیل/.test(x.l)||x.h==='omega'||x.h==='prep'||x.h==='cook');
   const ck=plan.filter(x=>x.h==='cook'||x.h==='prep'),w=wdOf(k);
