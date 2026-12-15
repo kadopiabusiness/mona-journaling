@@ -351,6 +351,7 @@ nav button[aria-pressed=true]{color:var(--ink);font-weight:800}
 .chak .dr:first-child{border-top:0}
 .hint{font-size:12px;color:var(--soft);margin:8px 2px 0}
 details.chak{background:color-mix(in srgb,var(--cc) 8%,var(--card));border-color:color-mix(in srgb,var(--cc) 35%,var(--line))}details.chak .st b{color:color-mix(in srgb,var(--cc) 70%,var(--ink))}
+.c369{background:linear-gradient(150deg,color-mix(in srgb,#a78bfa 14%,var(--card)),var(--card) 70%);border-color:color-mix(in srgb,#a78bfa 35%,var(--line))}.bar369{height:6px;border-radius:9px;background:var(--chip);overflow:hidden}.bar369 span{display:block;height:100%;background:#8b5cf6;border-radius:9px}
 </style>
 </head>
 <body>
@@ -456,7 +457,7 @@ const MW=[[ /* هفته‌ی الف */
  {b:['صبحانه‌ی ویژه‌ی جمعه','حلیم، یا صبحانه‌ی انگلیسی: ۲ تخم‌مرغ + لوبیا + قارچ و گوجه‌ی تفت‌داده + ۱ برش نان'],o:['میوه',FR],s:['بشقاب سبزیجات',VG],l:['وعده‌ی آزاد هفته','هر چه دوست داری، با اندازه‌ی معمولی.'],a:['شیر و میوه','۱ لیوان شیر کم‌چرب + ۱ میوه'],cd:['پیتزا پروتئینی',RC.pizza],d:['پیتزا پروتئینی',RC.pizza],th:['مرغ ناهار فردا: فریزر ← یخچال','مرغ برای عدس‌پلوی شنبه.']}
 ]];
 const weekAB=k=>((Math.floor((dateOf(k)-WEEK0)/6048e5)%2)+2)%2;
-const MEALPRE={b:'🍳 صبحانه‌ی اول',o:'🥣 صبحانه‌ی دوم',s:'🥕 میان‌وعده',ck:'🍲 آشپزی ناهار',l:'🥗 خوردن ناهار',a:'🍌 عصرانه',p:'🥤 بعد از ورزش',d:'🍽️ شام',cd:'👩‍🍳 آشپزی شام',th:'🧊'};
+const MEALPRE={b:'🍳 صبحانه‌ی اول با موزیک شاد 🎶',o:'🥣 صبحانه‌ی دوم',s:'🥕 میان‌وعده',ck:'🍲 آشپزی ناهار',l:'🥗 خوردن ناهار',a:'🍌 عصرانه',p:'🥤 بعد از ورزش',d:'🍽️ شام',cd:'👩‍🍳 آشپزی شام',th:'🧊'};
 function mealItem(x,k){const m=MW[weekAB(k)][wdOf(k)][x.mk];if(!m)return null;
   return{...x,l:(x.mk==='th'?m[0]:x.lbase+': '+m[0]),n:(m[1]||'')+(x.tail?'\n'+x.tail:'')}}
 const PREP=['🥚 آب‌پز کردن ۸ تخم‌مرغ (تا ۵ روز در یخچال)','🥕 شستن و خرد کردن سبزی‌های میان‌وعده برای ۵ روز (ظرف دربسته، دستمال کاغذی ته ظرف)','🥔 آب‌پز کردن ۳ سیب‌زمینی','🍲 عدسی برای ۳ صبحانه (رسپی در «صبحانه‌ی اول» دوشنبه یا پنج‌شنبه)','🍗 مرغ و گوشت را وعده‌ای (۱۵۰ گرمی) بسته کن و فریزر بگذار','🥣 جو دوسر را در ۷ بسته پیمانه کن (یکی برای ساک مادربزرگ)','🥗 سس سالاد هفته: ماست + آبلیمو + خردل + کمی روغن زیتون'];
@@ -538,7 +539,7 @@ function defTpl(){
     A('06:50',ch.e,`مدیتیشن + مانترای ${ch.n}: ${ch.m}`,'chakra','mantra',`${ch.e} چاکرای ${ch.n} · رنگ ${ch.cn}\n۵ دقیقه مدیتیشن و مانترا + ۳ دقیقه نفس عمیق.\nشعار امروز: «${ch.sl}»\n\nغذای هم‌رنگ: ${ch.f}\nکارهای امروز: ${ch.d}`,{col:ch.col});
     A('07:00','📵','پایان نیم ساعت بدون گوشی بودن','morning','nophone','جمله‌ی انرژی امروز را بخوان و ۳ کار مهم را مرور کن.');
     A('07:05','🧴','روتین پوست صبح','care','skinAM','شوینده‌ی ملایم · سرم ویتامین C یا نیاسینامید · مرطوب‌کننده · ضدآفتاب SPF 30+ · بالم لب');
-    M('07:15','b');
+    M('07:15','b','','🎶 موقع صبحانه یک موزیک شاد بگذار و گوش کن.');
     if(!sun&&!fri)A('07:35','🚶‍♀️','۳۰ دقیقه پیاده‌روی','morning','walk','💧 لیوان ۲ قبل از رفتن. هوای آلوده یا خیلی سرد: ۲۰ دقیقه تمرین سبک در خانه.');
     A('08:05','🚿','دوش کوتاه و لباس','care','','لباس بیرون بپوش، حتی اگر در خانه کار می‌کنی.');
     M('08:20','o');
@@ -640,7 +641,16 @@ const hasSleep=s=>!!(s.q||s.bed||s.wake||s.f.length);
 const SAT_THU=[0,1,2,3,4,5],ALLD=[0,1,2,3,4,5,6];
 const SUPP_ALT=[{h:'bvit',e:'⚡',l:'ب‌کمپلکس'},{h:'zinc',e:'🛡️',l:'زینک'}];
 const altSupp=(x,k)=>x.h==='bvit'||x.h==='zinc'?{...x,...SUPP_ALT[Math.round(dateOf(k)/864e5)&1]}:x;
-const planFor=k=>(dayDoc(k).plan||applySpecial(k,tpl().days[wdOf(k)]||[])).filter(x=>!x.alt||altOn(k)).map(x=>x.mk?mealItem(x,k):x).filter(Boolean).map(x=>altSupp(x,k)).sort((a,b)=>a.t<b.t?-1:1);
+const M369={from:'2026-12-22',to:'2027-01-11'};
+const in369=k=>k>=M369.from&&k<=M369.to,day369=k=>Math.round((dateOf(k)-dateOf(M369.from))/864e5)+1;
+const sen369=()=>settings().m369||'';
+function items369(k,base){if(!in369(k)||base.some(x=>x.id&&x.id.startsWith('m369')))return[];const n=fa(day369(k)),q=sen369(),qs=q?`«${q}»`:'جمله‌ات';
+  const last=base.filter(x=>x.h==='sleep23').map(x=>x.t)[0]||'23:00',nt=last>'23:00'?'23:20':last==='23:15'?'22:58':'22:40';
+  return[{id:'m369a',t:'06:56',e:'✨',l:`۳-۶-۹: ${qs} ۳ بار بنویس`,c:'chakra',h:'',n:`روز ${n} از ۲۱ · صبح، ۳ بار با دست روی کاغذ بنویس و حسش کن.\nجمله را در کارت «۳-۶-۹» بالای صفحه‌ی امروز می‌نویسی و عوض می‌کنی.`},
+   {id:'m369b',t:'14:25',e:'✨',l:`۳-۶-۹: ${qs} ۶ بار بنویس`,c:'chakra',h:'',n:`روز ${n} از ۲۱ · عصر، ۶ بار بنویس.`},
+   {id:'m369c',t:nt,e:'✨',l:`۳-۶-۹: ${qs} ۹ بار بنویس`,c:'chakra',h:'',n:`روز ${n} از ۲۱ · شب، قبل از خواب ۹ بار بنویس و با همان حس بخواب.`}]}
+const planBase=k=>{const b=(dayDoc(k).plan||applySpecial(k,tpl().days[wdOf(k)]||[]));return b.concat(items369(k,b))}
+const planFor=k=>planBase(k).filter(x=>!x.alt||altOn(k)).map(x=>x.mk?mealItem(x,k):x).filter(Boolean).map(x=>altSupp(x,k)).sort((a,b)=>a.t<b.t?-1:1);
 /* روزهای گذشته‌ای که داده دارند، برنامه‌ی قبلی را نگه می‌دارند */
 function freezePast(){const t=today(),T=tpl(),ks=new Set();docs.forEach((v,id)=>{if(id.startsWith('d-'))ks.add(id.slice(2))});entries().forEach(e=>ks.add(kOf(e.ts)));
   ks.forEach(k=>{if(k>=t)return;const d=dayDoc(k);if(d.plan)return;d.plan=JSON.parse(JSON.stringify(T.days[wdOf(k)]||[]));saveDay(k,d)})}
@@ -729,6 +739,7 @@ function todayView(){
   <div class="card"><h2>🎯 سه کار مهم امروز <small>${fa(d.tasks.filter(x=>x.t&&x.d).length)} از ۳</small></h2>
    <p class="note" style="margin:-6px 0 4px">سه کاری که امروز بیشترین اهمیت را دارند</p>
    ${d.tasks.map((x,n)=>`<div class="task ${x.d?'done':''}"><input type="checkbox" data-day="tasks.${n}.d" ${x.d?'checked':''} aria-label="هدف ${fa(n+1)} انجام شد"><input class="field" data-day="tasks.${n}.t" value="${esc(x.t)}" placeholder="${['کار مهم اول','کار مهم دوم','کار مهم سوم'][n]}"></div>`).join('')}</div>
+  ${in369(k)?`<div class="card c369"><h2>✨ تکنیک ۳-۶-۹ <small>روز ${fa(day369(k))} از ۲۱</small></h2><div class="bar369"><span style="width:${Math.round(day369(k)/21*100)}%"></span></div><div class="lab" style="margin-top:12px">جمله‌ی من (زمان حال، مثبت و کوتاه)</div><input class="field" id="m369" value="${esc(sen369())}" placeholder="مثلاً: من با آرامش هر روز به هدفم نزدیک‌تر می‌شوم."><p class="note" style="margin:8px 0 0">صبح ۳ بار، عصر ۶ بار، شب ۹ بار با دست بنویس. آیتم‌هایش در برنامه‌ی امروز هست.</p></div>`:''}
   ${weekCard(k)}
   ${mealCard(k,plan)}
   ${chakraCard(k)}
@@ -848,6 +859,7 @@ $('sheet').addEventListener('click',ev=>{if(sheet?.kind!=='love')return;const b=
   if(b.dataset.mdel){if(!delOk())return;L.mem=L.mem.filter(x=>x.id!==b.dataset.mdel);put('love',L);return re()}
   if(b.id==='cSave'){const f={};[1,2,3,4,5].forEach(n=>f['f'+n]=$('c'+n).value.trim());if(!Object.values(f).some(Boolean))return;L.conf.push({id:Date.now().toString(36),k:today(),...f});put('love',L);toast('🫧 ذخیره شد.');return re()}
   if(b.dataset.cdel){if(!delOk())return;L.conf=L.conf.filter(x=>x.id!==b.dataset.cdel);put('love',L);return re()}});
+$('v-today').addEventListener('change',e=>{if(e.target.id==='m369'){put('settings',{...settings(),m369:e.target.value.trim()});toast('✨ جمله ذخیره شد.');rerender()}});
 $('v-feed').addEventListener('click',ev=>{const b=ev.target.closest('[data-love]');if(b)openLove(b.dataset.love)});
 let delArm=0;const delOk=()=>{if(Date.now()-delArm<2500)return true;delArm=Date.now();toast('برای حذف، یک بار دیگر بزن. حذف قابل برگشت نیست.');return false};
 function feedView(){
