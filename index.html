@@ -201,6 +201,20 @@ img.ej{width:1.2em;height:1.2em;vertical-align:-.24em;display:inline-block;objec
 details.sub{margin-top:6px}details.sub summary{color:var(--soft);font-size:13px;cursor:pointer;min-height:40px;display:flex;align-items:center}
 .seg2b{display:flex;gap:6px;margin-top:10px}.seg2b button{flex:1;border:1px solid var(--line);background:none;border-radius:999px;min-height:38px;font-size:13.5px;color:var(--soft)}
 .seg2b button.on{background:color-mix(in srgb,#e11d48 10%,var(--card));border-color:#e11d48;color:var(--ink);font-weight:700}
+.hero{display:flex;gap:14px;align-items:center}.ring{position:relative;width:64px;height:64px;flex:none}.ring svg{width:64px;height:64px}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:900}.hero .quote{font-size:17px}.hmeta{display:block;opacity:.85;font-size:12.5px;margin-top:4px}
+details.acc{padding:0;overflow:hidden}details.acc>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;min-height:56px}
+details.acc>summary::-webkit-details-marker{display:none}details.acc>:not(summary){margin-inline:16px}details.acc>:last-child{margin-bottom:16px}
+.sw{width:10px;height:34px;border-radius:6px;background:var(--c);flex:none}.st{flex:1;min-width:0}.st b{display:block;font-size:15.5px}.st small{display:block;color:var(--soft);font-size:12.5px;line-height:1.6}
+.chev{width:9px;height:9px;border-inline-start:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(-45deg);transition:.2s;flex:none;margin-top:-4px}
+details[open]>summary .chev{transform:rotate(135deg);margin-top:4px}
+.ml{list-style:none;padding:0;margin:0}.ml li{display:grid;grid-template-columns:3.2em 1.7em 1fr;gap:6px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+.ml li:first-child{border-top:0}.ml .tm{color:var(--soft);font-size:13px;padding-top:2px}.ml b{display:block;font-size:14px}.ml small{color:var(--soft);font-size:13px;line-height:1.7;display:block;white-space:pre-line}
+.memf{display:grid;gap:8px;margin-bottom:8px}.memf .emo button.on{outline:2px solid #e11d48;background:var(--chip)}
+.mems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mem{position:relative;background:color-mix(in srgb,#e11d48 6%,var(--card));border:1px solid color-mix(in srgb,#e11d48 18%,var(--line));border-radius:16px;padding:12px}
+.mem .me{font-size:24px}.mem p{margin:4px 0;font-size:14px;line-height:1.6}.mem small{color:var(--soft);font-size:12px}
+.mx{position:absolute;top:6px;inset-inline-end:6px;border:0;background:none;color:var(--soft);width:32px;height:32px;font-size:18px;border-radius:50%}
 </style>
 </head>
 <body>
@@ -490,6 +504,11 @@ function checkinCard(k,d){
   </div>`}
 function weekCard(k){const w=weekStartOf(k),l=bucket().filter(x=>x.wk===w&&!placed(x)&&!bDone(x));if(!l.length)return'';
   return`<div class="card"><h2>📌 برای این هفته</h2>${l.map(it=>`<div class="bk" style="background:var(--chip)"><button class="t" data-bopen="${it.id}">${it.e} ${esc(it.t)}</button><button class="go" data-bopen="${it.id}">📅 بچین</button></div>`).join('')}</div>`}
+function mealCard(k,plan){const ml=MEALS[wdOf(k)],items=plan.filter(x=>x.c==='food'&&!/زنجبیل/.test(x.l)||x.h==='omega'||x.h==='prep'||x.h==='cook');
+  const cook=plan.filter(x=>x.h==='cook'||x.h==='prep').map(x=>faT(x.t)+' '+x.l).join(' · ');
+  return`<details class="card acc"><summary><span class="sw" style="--c:#65a30d" aria-hidden="true"></span><div class="st"><b>🍽️ برنامه‌ی غذایی امروز</b><small>${esc(cook||'امروز آشپزی نداری')}${plan.some(x=>x.h==='omega')?' · 🐟 امگا۳':''}</small></div><span class="chev" aria-hidden="true"></span></summary>
+   <ul class="ml">${items.map(x=>`<li><span class="tm">${faT(x.t)}</span><span>${x.e}</span><div><b>${esc(fill(x.l,k))}</b>${x.n?`<small>${esc(fill(x.n,k))}</small>`:''}</div></li>`).join('')}</ul>
+   <p class="note">${PLATE} · پروتئین روزانه ۱۱۰ تا ۱۲۰ گرم.</p></details>`}
 function todayView(){
   const k=cur,t=today(),d=dayDoc(k),plan=planFor(k),i=dayIdx(k);
   const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
@@ -504,12 +523,13 @@ function todayView(){
   ${k!==t?`<p style="text-align:center;margin:-6px 0 10px"><button class="btn sm" id="dToday">برگشت به امروز</button></p>`:''}
   ${installEvt&&!standalone&&!NATIVE?`<div class="card install"><span style="font-size:26px">📲</span><p><b>نصب روی گوشی</b></p><button class="btn sm" id="doInstall">نصب</button></div>`:''}
   ${checkinCard(k,d)}
-  <div class="card qcard"><p class="quote">${night?'🌙':'☀️'} ${esc(night?PM[i]:AM[i])}</p></div>
+  <div class="card qcard hero"><div class="ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3.4"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" pathLength="100" stroke-dasharray="${pct} 100" transform="rotate(-90 18 18)"/></svg><b>${fa(pct)}٪</b></div><div><p class="quote">${esc(night?PM[i]:AM[i])}</p><small class="hmeta">${night?'🌙 جمله‌ی آرامش امشب':'☀️ جمله‌ی انرژی امروز'} · ${fa(doneN)} از ${fa(totN)} انجام شده</small></div></div>
   <div class="card"><h2>🙏 شکرگزاری روز</h2>${d.grat.map((g,n)=>`<div class="task"><span class="num">${fa(n+1)}</span><input class="field" data-day="grat.${n}" value="${esc(g)}" placeholder="شکرگزارم برای…"></div>`).join('')}</div>
   <div class="card"><h2>🎯 اهداف امروز <small>${fa(d.tasks.filter(x=>x.t&&x.d).length)} از ۳</small></h2>
    <p class="note" style="margin:-6px 0 4px">سه کار مهمی که امروز باید تمام شوند</p>
    ${d.tasks.map((x,n)=>`<div class="task ${x.d?'done':''}"><input type="checkbox" data-day="tasks.${n}.d" ${x.d?'checked':''} aria-label="هدف ${fa(n+1)} انجام شد"><input class="field" data-day="tasks.${n}.t" value="${esc(x.t)}" placeholder="${['هدف اول','هدف دوم','هدف سوم'][n]}"></div>`).join('')}</div>
   ${weekCard(k)}
+  ${mealCard(k,plan)}
   <div class="card"><h2>💧 هیدراته کردن بدن <small>${fa(d.water)} از ۸</small></h2>
    <div class="cups"><button class="cup warm ${ginger?'on':''}" id="gingerCup" aria-label="آب ولرم با زنجبیل و عسل" aria-pressed="${ginger}"><span>🍯</span></button><span class="cupsep"></span>${[1,2,3,4,5,6,7,8].map(n=>`<button class="cup ${n<=d.water?'on':''}" data-cup="${n}" aria-label="لیوان ${fa(n)}"></button>`).join('')}</div></div>
   <div class="card"><h2>🗓️ برنامه‌ی ${k===t?'امروز':'این روز'} <small>${fa(pct)}٪</small></h2>
@@ -524,7 +544,7 @@ function todayView(){
    <div class="lab">📝 یادداشت آزاد</div><textarea class="field" data-day="note">${esc(d.note)}</textarea>
    <div class="lsec"><div class="q" style="margin:0 0 8px">💞 امشب بین ما</div>
     <div class="lmood">${LM.map((e,n)=>`<button data-lm="${n+1}" class="${d.lmood===n+1?'on':''}" aria-pressed="${d.lmood===n+1}" aria-label="حال رابطه ${fa(n+1)} از ۵">${e}</button>`).join('')}</div>
-    <div class="lab">🌟 چی خوب بود؟</div><textarea class="field" data-day="lgood" placeholder="یه لحظه، یه حرف، یه کار کوچیک…">${esc(d.lgood)}</textarea>
+    <div class="lab">🌟 چی خوب بود؟</div><textarea class="field" data-day="lgood" placeholder="یه لحظه، یه حرف، یه کار کوچیک…">${esc(d.lgood)}</textarea><button class="btn sm" id="toMem" style="margin-top:6px;color:#e11d48">📦 بفرست به جعبه‌ی خاطرات</button>
     <div class="lab">🌧️ چی بد بود؟</div><textarea class="field" data-day="lbad" placeholder="بدون قضاوت، فقط بنویس">${esc(d.lbad)}</textarea></div></div>`;
 }
 function setPath(o,p,v){const a=p.split('.');let x=o;for(let i=0;i<a.length-1;i++)x=x[a[i]];x[a[a.length-1]]=v}
@@ -548,6 +568,7 @@ $('v-today').addEventListener('click',ev=>{
   if(b.dataset.am){const n=+b.dataset.am,id=amId(cur),e=docs.get(id);
     const ts=e?e.ts:(cur===today()?Date.now():new Date(dateOf(cur).setHours(8,0,0,0)).getTime());
     put(id,{ts,mood:n,acts:e?.acts||[],note:e?.note||'',grat:e?.grat||['','','']});toast(`حال صبحت ثبت شد: ${MOODS[n][2]} ${MOODS[n][0]}`);if(!e&&ciDone(cur,d))ciOpen=null;return rerender()}
+  if(b.id==='toMem'){if(!d.lgood.trim())return toast('اول بنویس چی خوب بود');const L=loveDoc(),m=L.mem.find(x=>x.day===cur);if(m)m.t=d.lgood;else L.mem.push({id:Date.now().toString(36),k:cur,day:cur,e:'🌟',t:d.lgood});put('love',L);toast('📦 رفت توی جعبه‌ی خاطرات (در «دفتر»)');return}
   if(b.dataset.lm){const n=+b.dataset.lm;d.lmood=d.lmood===n?0:n;saveDay(cur,d);return rerender()}
   if(b.dataset.cup){const n=+b.dataset.cup;d.water=d.water===n?n-1:n;saveDay(cur,d);if(d.water===8)toast('💧 ۸ لیوان! آفرین');return rerender()}
   if(b.dataset.ck){const x=planFor(cur).find(i=>i.id===b.dataset.ck);if(!x)return;
@@ -605,11 +626,29 @@ function applyItem(del){
 }
 
 /* ---------- دفتر (فید روزها و حال‌ها) ---------- */
+const loveDoc=()=>{const l=docs.get('love')||{};return{mem:(l.mem||[]).map(x=>({...x})),conf:(l.conf||[]).map(x=>({...x}))}};
+const MEMO=['🌟','🥰','😂','🎬','🎭','🍷','🌕','🚶‍♀️','🎁','📸','🍽️','💌'];let memOpen=false;
+function loveFeed(){const L=loveDoc(),t=today(),mem=L.mem.slice().sort((a,b)=>a.k<b.k?1:-1),groups=[];mem.forEach(m=>{const g=fmt(m.k,{month:'long',year:'numeric'});let G=groups.find(x=>x[0]===g);if(!G)groups.push(G=[g,[]]);G[1].push(m)});
+  return`<details class="card acc" ${memOpen?'open':''} id="memBox"><summary><span class="sw" style="--c:#e11d48" aria-hidden="true"></span><div class="st"><b>📦 جعبه‌ی خاطرات</b><small>${mem.length?fa(mem.length)+' خاطره':'لحظه‌های قشنگ ما'}</small></div><span class="chev" aria-hidden="true"></span></summary>
+   <div class="memf"><input class="field" type="date" id="mD" value="${t}"><div class="emo">${MEMO.map((e,n)=>`<button data-me="${e}" class="${n===0?'on':''}">${e}</button>`).join('')}</div><textarea class="field" id="mT" placeholder="چی شد؟ کجا بودیم؟"></textarea><button class="pri" id="memSave">➕ ذخیره‌ی خاطره</button></div>
+   ${groups.map(([g,ms])=>`<div class="lab">${g}</div><div class="mems">${ms.map(m=>`<div class="mem"><span class="me">${m.e}</span><p>${esc(m.t)}</p><small>${fmt(m.k,{day:'numeric',month:'long'})}</small><button class="mx" data-mdel="${m.id}" aria-label="حذف">×</button></div>`).join('')}</div>`).join('')}</details>
+  <details class="card acc"><summary><span class="sw" style="--c:#64748b" aria-hidden="true"></span><div class="st"><b>🫧 بعد از دلخوری</b><small>آروم که شدی بازش کن</small></div><span class="chev" aria-hidden="true"></span></summary>
+   ${['۱. چی شد؟ (فقط واقعیت)','۲. چه حسی داشتم؟','۳. چی لازم داشتم؟','۴. سهم خودم چی بود؟','۵. چی می‌خوام بهش بگم؟'].map((l,n)=>`<div class="lab">${l}</div><textarea class="field" id="c${n+1}"></textarea>`).join('')}
+   <button class="pri" id="cSave" style="margin-top:12px">ذخیره</button>
+   ${L.conf.length?`<details class="sub"><summary>قبلی‌ها (${fa(L.conf.length)})</summary>${L.conf.slice().reverse().map(c=>`<div class="rev" style="position:relative;padding-inline-end:36px"><small>${fmt(c.k,{day:'numeric',month:'long'})}</small>${['چی شد','حسم','نیازم','سهم من','می‌گم'].map((l,n)=>c['f'+(n+1)]?`<p><b>${l}:</b> ${esc(c['f'+(n+1)])}</p>`:'').join('')}<button class="mx" data-cdel="${c.id}" aria-label="حذف">×</button></div>`).join('')}</details>`:''}</details>`}
+$('v-feed').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const L=loveDoc();
+  if(b.dataset.me){b.parentElement.querySelectorAll('[data-me]').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.id==='memSave'){const t=$('mT').value.trim();if(!t)return toast('یه جمله بنویس');const e=(b.closest('.memf').querySelector('[data-me].on')||{}).dataset?.me||'🌟';L.mem.push({id:Date.now().toString(36),k:$('mD').value||today(),e,t});put('love',L);memOpen=true;toast('📦 خاطره اضافه شد');return rerender()}
+  if(b.dataset.mdel){if(!delOk())return;L.mem=L.mem.filter(x=>x.id!==b.dataset.mdel);put('love',L);memOpen=true;return rerender()}
+  if(b.id==='cSave'){const f={};[1,2,3,4,5].forEach(n=>f['f'+n]=$('c'+n).value.trim());if(!Object.values(f).some(Boolean))return;L.conf.push({id:Date.now().toString(36),k:today(),...f});put('love',L);toast('ذخیره شد 🫧');return rerender()}
+  if(b.dataset.cdel){if(!delOk())return;L.conf=L.conf.filter(x=>x.id!==b.dataset.cdel);put('love',L);return rerender()}});
+let delArm=0;const delOk=()=>{if(Date.now()-delArm<2500)return true;delArm=Date.now();toast('برای حذف دوباره بزن');return false};
 function feedView(){
   const byDay=new Map();entries().forEach(e=>{const k=kOf(e.ts);if(!byDay.has(k))byDay.set(k,[]);byDay.get(k).push(e)});
   const t=today();[...docs.keys()].filter(id=>id.startsWith('d-')).forEach(id=>{const k=id.slice(2);if(hasPage(dayDoc(k))&&!byDay.has(k))byDay.set(k,[])});
   const days=[...byDay].sort((a,b)=>a[0]<b[0]?1:-1);
-  $('v-feed').innerHTML=`<h1>📖 دفتر من</h1><div class="big"><div><b>🔥 ${fa(pageStreak())}</b><small>روز پشت سر هم</small></div><div><b>${fa(days.length)}</b><small>روز ثبت‌شده</small></div><div><button class="btn sm" id="copyAll" style="width:100%;height:100%">📋 کپی متن همه</button></div></div>${days.length?days.map(([k,l])=>`<div class="day">${k===t?'امروز':k===shift(t,-1)?'دیروز':fmt(k,{weekday:'long',day:'numeric',month:'long'})}</div>${pageCard(k)}${l.map(entryCard).join('')}`).join(''):'<div class="card empty">هنوز چیزی ثبت نکرده‌ای.<br>از صفحه‌ی «امروز» حال صبحت را ثبت کن یا دکمه‌ی + را بزن 💛</div>'}`;
+  const fx=loveFeed();
+  $('v-feed').innerHTML=`<h1>📖 دفتر من</h1>${fx}<div class="big"><div><b>🔥 ${fa(pageStreak())}</b><small>روز پشت سر هم</small></div><div><b>${fa(days.length)}</b><small>روز ثبت‌شده</small></div><div><button class="btn sm" id="copyAll" style="width:100%;height:100%">📋 کپی متن همه</button></div></div>${days.length?days.map(([k,l])=>`<div class="day">${k===t?'امروز':k===shift(t,-1)?'دیروز':fmt(k,{weekday:'long',day:'numeric',month:'long'})}</div>${pageCard(k)}${l.map(entryCard).join('')}`).join(''):'<div class="card empty">هنوز چیزی ثبت نکرده‌ای.<br>از صفحه‌ی «امروز» حال صبحت را ثبت کن یا دکمه‌ی + را بزن 💛</div>'}`;
 }
 const hasPage=d=>!!(d.intent||d.grat.some(Boolean)||d.good||d.learn||d.tomorrow||d.note||d.tasks.some(t=>t.t)||hasSleep(d.sleep));
 const sleepLine=s=>{const p=[];if(s.bed&&s.wake)p.push(faT(s.bed)+' تا '+faT(s.wake)+' ('+durTxt(sleepDur(s))+')');if(s.q)p.push(SLEEPQ[s.q][1]+' '+SLEEPQ[s.q][0]);if(s.f.length)p.push(s.f.map(f=>(SFACT.find(x=>x[0]===f)||[,f])[1]).join('، '));return p.join(' · ')};
