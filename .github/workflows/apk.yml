@@ -38,7 +38,7 @@ jobs:
       - name: Copy the web app into the APK
         run: |
           mkdir -p android/app/src/main/assets/www
-          cp -r index.html fonts icons android/app/src/main/assets/www/
+          cp -r index.html copy.fa.js fonts icons android/app/src/main/assets/www/
 
       - name: Build signed APK
         env:
