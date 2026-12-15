@@ -352,6 +352,8 @@ nav button[aria-pressed=true]{color:var(--ink);font-weight:800}
 .hint{font-size:12px;color:var(--soft);margin:8px 2px 0}
 details.chak{background:color-mix(in srgb,var(--cc) 8%,var(--card));border-color:color-mix(in srgb,var(--cc) 35%,var(--line))}details.chak .st b{color:color-mix(in srgb,var(--cc) 70%,var(--ink))}
 .c369{background:linear-gradient(150deg,color-mix(in srgb,#a78bfa 14%,var(--card)),var(--card) 70%);border-color:color-mix(in srgb,#a78bfa 35%,var(--line))}.bar369{height:6px;border-radius:9px;background:var(--chip);overflow:hidden}.bar369 span{display:block;height:100%;background:#8b5cf6;border-radius:9px}
+.btabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--chip);border-radius:14px;padding:4px;margin:-8px 0 16px}.btabs button{border:0;background:none;border-radius:11px;min-height:40px;font-size:13.5px;color:var(--soft);font-weight:600}.btabs button.on{background:var(--card);color:var(--ink);font-weight:800;box-shadow:var(--shadow)}
+.shop{padding:6px 16px}.si{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--line);position:relative;padding-inline-end:36px}.si:first-child{border-top:0}.si input{width:22px;height:22px;accent-color:var(--acc)}.si span{flex:1;font-size:15px}.si.dn span{color:var(--soft);text-decoration:line-through}.si .mx{top:8px}
 </style>
 </head>
 <body>
@@ -389,11 +391,11 @@ const DEF_ROUT=[
  ["care","🧴",[["skinAM","🧴","پوست صبح"],["skinPM","✨","پوست شب"],["teeth","🪥","مسواک صبح"],["floss","🦷","مسواک و نخ دندان شب"]]],
  ["work","💼",[["freelance","💻","فریلنس ۳ ساعت"],["kadopia","🎁","کادوپیا ۳ ساعت"],["tasks3","🎯","۳ کار مهم"],["focus","🧠","تمرکز بدون گوشی"]]],
  ["home","🏠",[["tidy","🧹","مرتب کردن روزانه"],["chore","🧽","کار خانه‌ی امروز"],["cook","🍲","آشپزی"]]],
- ["chakra","🕉️",[["mantra","🕉️","مانترای صبح"],["chakra","🧘‍♀️","تمرین چاکرا"],["yoga","🧘‍♀️","یوگای شب یا کتاب"]]],
+ ["chakra","🕉️",[["mantra","🕉️","مانترای صبح"],["chakra","🧘‍♀️","تمرین چاکرا"],["yoga","📖","کتاب شب (۳۰ دقیقه)"]]],
  ["night","🌙",[["plan3","📝","۳ کار مهم فردا"],["screenoff","📴","بدون صفحه از ۲۲:۱۵"],["sleep23","😴","خواب ساعت ۲۳"]]]];
-const WEEKLY=[["yar","💞","دیدار یار",3,"love"],["gym","🏋️‍♀️","ورزش (فعلاً در خانه)",3,"sport"],["prep","🥡","آماده‌سازی غذای هفته",1,"home"],["flower","💐","خرید گل برای خانه",1,"home"],["saltbath","🛁","حمام نمک",1,"care"],["fun","🎉","تفریح",2,"fun"],["movie","🎬","فیلم یا سریال",2,"fun"],["doc","🎞️","مستند",1,"fun"],["youtube","📺","یوتیوب‌گردی",2,"fun"]];
+const WEEKLY=[["yar","💞","دیدار یار",3,"love"],["gym","🏋️‍♀️","ورزش (فعلاً در خانه)",3,"sport"],["prep","🥡","آماده‌سازی غذای هفته",1,"home"],["flower","💐","خرید گل برای خانه",1,"home"],["saltbath","🛁","حمام نمک",1,"care"],["zahra","👭","پیاده‌روی با زهرا",1,"fun"],["metime","☕","عصر تنهایی من",1,"fun"],["fun","🎉","تفریح",2,"fun"],["movie","🎬","فیلم یا سریال",2,"fun"],["doc","🎞️","مستند",1,"fun"],["youtube","📺","یوتیوب‌گردی",2,"fun"]];
 /* هدف هفتگی عادت‌هایی که هر روز نیستند */
-const TARGET={bvit:3,zinc:3,freelance:5,kadopia:5,tasks3:6,focus:5,chore:6,tidy:5,omega:4,cook:5};
+const TARGET={bvit:3,zinc:3,freelance:5,kadopia:5,tasks3:6,focus:5,chore:6,tidy:6,omega:4,cook:5};
 const DOCS=["The Social Dilemma (۲۰۲۰)","Jiro Dreams of Sushi (۲۰۱۱)","My Octopus Teacher (۲۰۲۰)","Free Solo (۲۰۱۸)"];
 const CHORE=["جاروبرقی کل خانه + تعویض ملحفه و حوله","سرویس بهداشتی و حمام","لباس‌شویی + تا کردن","یخچال + لیست خرید (قبل از رفتن)","","گردگیری، سطوح و آینه‌ها","خرید هفتگی + آماده‌سازی غذا"];
 const MONTHLY=["اجاق، فر و هود","کابینت‌ها و کشوها","پنجره‌ها و پرده‌ها","مرتب کردن کمد و کنار گذاشتن چیزهای اضافه"];
@@ -545,7 +547,8 @@ function defTpl(){
     M('08:20','o');
     A('08:25','⚡','ب‌کمپلکس','supp','bvit','بعد از صبحانه. یک روز ب‌کمپلکس، یک روز زینک.');
     if(fri){
-      A('08:35','🔥','تمیز کردن گاز','home','chore','۱۵ دقیقه، قبل از خرید.');
+      A('08:30','🧹','۱۰ دقیقه مرتب کردن خانه','home','tidy','دیشب (درینک تایم) مرتب نکردی؛ صبح جبران کن.');
+      A('08:40','🔥','تمیز کردن گاز','home','chore','۱۵ دقیقه، قبل از خرید.');
       A('09:00','🛒','خرید هفتگی','home','','برای کل هفته؛ لیستش را سه‌شنبه نوشته‌ای.');
       A('09:40','💐','خرید گل برای خانه','home','flower','یک دسته گل یا یک گلدان کوچک، هفته‌ای یک بار.');
       A('10:00','🥡','آماده‌سازی غذای هفته (۱.۵ ساعت)','home','prep',PREP.join('\n'));
@@ -554,7 +557,7 @@ function defTpl(){
       A('11:30','🧾','بازبینی هفته (۱۵ دقیقه)','night','','چه کار کرد؟ کجا گیر کردم؟ هفته‌ی بعد چه چیزی عوض شود؟ جعبه‌ی قرص ۷ روزه را هم پر کن.');
       A('11:45','🧽','نظافت ماهانه: {monthly}','home','','کار ماهانه‌ی همین هفته.');
     }else{
-      if(!wed){A('08:35','🧹','جمع‌وجور خانه','home','tidy','ظرف صبحانه و مرتب کردن.');if(CHORE[w])A('08:40','🧽',CHORE[w],'home','chore','کار خانه‌ی امروز، ۱۵ تا ۲۰ دقیقه.')}
+      if(!wed){if(CHORE[w])A('08:40','🧽',CHORE[w],'home','chore','کار خانه‌ی امروز، ۱۵ تا ۲۰ دقیقه.')}
       if(!wed)A('08:44','🧠','گوشی روی حالت تمرکز','work','focus','اینستاگرام و تراول تاون ۰۸:۴۵ تا ۱۱:۴۵ و ۱۴:۳۰ تا ۱۷:۳۰ قفل.');
       A('08:45','💻',wed?'انجام کارهای فریلنسی (اگر شد، با لپ‌تاپ)':'انجام کارهای فریلنسی','work','freelance','۳ بلوک: ۵۰ دقیقه کار + ۱۰ دقیقه استراحت. اول کار مهم شماره ۱. 💧 لیوان ۳');
       A('10:30','🩸','قرص آهن','supp','iron','با آب پرتقال یا جوشان ویتامین C. 💧 لیوان ۴. دور از چای، شیر و لبنیات.');
@@ -573,9 +576,10 @@ function defTpl(){
       M('18:40','p','milk');
     }else if(!wed)M(fri?'15:00':'16:00','a','milk','💧 لیوان ۷');
     if(w===0){M('19:30','d','','💧 لیوان ۸');A('20:30','📺','سریال با هم (یک قسمت)','love','movie','قسمت این هفته‌ی سریالی که با هم انتخاب کردید.')}
-    if(sun){A('17:45','🚶‍♀️','۳۰ دقیقه پیاده‌روی (امروز عصر)','morning','walk','پیاده‌روی امروز صبح نیست؛ عصر برو و بعدش کارهای بیرون.');A('18:15','🛍️','کارهای بیرون و خرید','home','','');M('19:15','cd');M('19:45','d','','💧 لیوان ۸');A('20:30','📺','یوتیوب‌گردی (۱ ساعت)','fun','youtube','از لیست «بعداً ببینم».')}
+    if(sun){A('17:40','🚶‍♀️','پیاده‌روی تا کافه یا محوطه','morning','walk','پیاده‌روی امروز صبح نیست؛ همین مسیر حسابش است.');A('17:50','☕','عصر تنهایی من','fun','metime','کافه تنها، کتاب در محوطه‌ی پایین، یا عکاسی. گوشی فقط برای عکس. تا ۱۹:۰۰.');M('19:15','cd');M('19:45','d','','💧 لیوان ۸');A('20:30','📺','یوتیوب‌گردی (۱ ساعت)','fun','youtube','از لیست «بعداً ببینم».')}
     if(w===2){M('19:00','d','','💧 لیوان ۸');A('19:30','🎉','تفریح','fun','fun','');A('20:45','🎞️','مستند: {doc}','fun','doc','تا ۲۲:۰۰')}
     if(tue){A('16:30','🎒','ساک مادربزرگ + غذای چهارشنبه','home','','مسواک، محصولات پوست، قرص‌ها (منیزیم امشب هم)، شیک پروتئین، یک بسته جو دوسر، ۲ تخم‌مرغ آب‌پز.\nلیست خرید جمعه را هم بنویس.');
+      A('17:35','👭','پیاده‌روی با زهرا','fun','zahra','۴۵ دقیقه تا یک ساعت.');
       M('18:45','d','','💧 لیوان ۸ · قبل از سینما یا تئاتر.');
       A('19:30','🎭','کالچر تایم: سینما یا تئاتر','love','','پفک و نوشابه‌ی سینما نه؛ یک بطری آب همراهت باشد.');
       A('22:15','👵','رفتن به خانه‌ی مادربزرگ','rest','','');
@@ -596,17 +600,18 @@ function defTpl(){
     if(fri){A('16:00','🚶‍♀️','پیاده‌روی با هم','love','walk','بعدش تفریح. اگر شد پابرهنه روی چمن (چاکرای ریشه).');
       A('17:00','🎉','تفریح','fun','fun','');M('19:30','cd');M('20:00','d','','💧 لیوان ۸');
       A('20:30','📺','یوتیوب‌گردی (۱ ساعت)','fun','youtube','از لیست «بعداً ببینم». تا ۲۱:۳۰.');
-      A('21:35','🛁','حمام نمک (۲۰ دقیقه)','care','saltbath','۲ لیوان نمک دریا یا نمک اپسوم در وان یا تشت آب ولرم (نه داغ). ۱۵ تا ۲۰ دقیقه بمان، بعد یک دوش کوتاه و یک لیوان آب. اگر وان نداری: پاها را در تشت آب ولرم و نمک بگذار.')}
+      A('14:30','🛁','حمام نمک (۲۰ دقیقه)','care','saltbath','۲ لیوان نمک دریا یا نمک اپسوم در وان یا تشت آب ولرم (نه داغ). ۱۵ تا ۲۰ دقیقه بمان، بعد یک دوش کوتاه و یک لیوان آب. اگر وان نداری: پاها را در تشت آب ولرم و نمک بگذار.')}
     if(mw.th)M(fri?'20:45':'21:20','th');
     if(wo)A('21:25','🥛','یک لیوان شیر گرم (اختیاری)','food','','قبل از خواب، روزهای ورزش.');
     if(!tue&&!thu){
       A(wed?'22:00':'21:30','🌙','قرص منیزیم','supp','mag','با آب؛ دور از آهن.');
-      A(wed?'22:02':'21:32','📝','۳ کار مهم فردا + آماده کردن فردا','night','plan3','شکرگزاری شب · زنجبیل فردا · لباس ورزش · ریست ۱۰ دقیقه‌ای خانه');
-      A(wed?'22:05':'22:00','✨',`روتین پوست شب (${SKIN[w]})`,'care','skinPM','پاک‌کننده‌ی اول (میسلار یا بالم) · شوینده‌ی ملایم · ماده‌ی فعال · کرم دور چشم · مرطوب‌کننده · بالم لب\nرتینول و لایه‌بردار هیچ‌وقت در یک شب با هم نه.');
-      A(wed?'22:10':'22:05','🦷','مسواک و نخ دندان','care','floss','');
-      A(wed?'22:12':'22:10','🤍','جمله‌ی آرامش + 💞 مرور شب','night','','جمله را بخوان و کارت «مرور شب» را پر کن، بعد گوشی را دور از تخت بگذار.');
+      A(wed?'22:02':'21:32','📝','۳ کار مهم فردا + آماده کردن فردا','night','plan3','شکرگزاری شب · زنجبیل فردا · لباس ورزش');
+      A(wed?'22:04':'21:35','🧹','۱۰ دقیقه مرتب کردن خانه','home','tidy','ظرف‌ها، میز، کاناپه، لباس‌ها سر جایشان. صبح با خانه‌ی مرتب بیدار می‌شوی.');
+      A(wed?'22:14':'22:00','✨',`روتین پوست شب (${SKIN[w]})`,'care','skinPM','پاک‌کننده‌ی اول (میسلار یا بالم) · شوینده‌ی ملایم · ماده‌ی فعال · کرم دور چشم · مرطوب‌کننده · بالم لب\nرتینول و لایه‌بردار هیچ‌وقت در یک شب با هم نه.');
+      A(wed?'22:18':'22:05','🦷','مسواک و نخ دندان','care','floss','');
+      A(wed?'22:21':'22:10','🤍','جمله‌ی آرامش + 💞 مرور شب','night','','جمله را بخوان و کارت «مرور شب» را پر کن، بعد گوشی را دور از تخت بگذار.');
       A('22:15','📴','بدون صفحه‌نمایش','night','screenoff','حالت خواب گوشی تا ۰۷:۰۰.');
-      A('22:20','🧘‍♀️','یوگای سبک یا کتاب','chakra','yoga','');
+      A(wed?'22:24':'22:16','📖',wed?'کتاب خواندن (۲۰ دقیقه)':'کتاب خواندن (۳۰ دقیقه)','chakra','yoga','کتاب کاغذی، با نور کم. یوگای روز را در «تمرین چاکرا» انجام می‌دهی.');
       A('22:45','🛌','رفتن به تخت','night','','نور کم، اتاق خنک.');
       A('23:00','😴','خواب','night','sleep23','');
     }
@@ -614,7 +619,7 @@ function defTpl(){
   }
   return{v:TPL_VER,days};
 }
-const TPL_VER=5;
+const TPL_VER=6;
 
 /* روزهای خاص تا آخر سال (فقط وقتی آن روز برنامه‌ی جداگانه ندارد) */
 const MOONN='برو ارتفاع (کوهسار یا هر جای بلند) · لباس گرم و فلاسک چای · فردا بیداری ۰۷:۰۰ اشکالی ندارد.';
@@ -627,7 +632,9 @@ const SPECIAL={
  '2027-02-21':{tag:'🌕 مون نایت',rm:['youtube','yoga','screenoff'],add:[['20:30','🌕','مون نایت','love',MOONN]]},
  '2027-03-16':{tag:'🔥 چهارشنبه‌سوری',love:['🔥','چهارشنبه‌سوری','به‌جای کالچر تایم. مراقب ترقه‌ها باش.']},
  '2027-03-22':{tag:'🌕 مون نایت',add:[['20:30','🌕','مون نایت نوروزی','love',MOONN]]}};
-function applySpecial(k,list){const s=SPECIAL[k];if(!s)return list;let L=list.map(x=>({...x}));
+const pDay=k=>+new Intl.DateTimeFormat('en-u-ca-persian',{day:'numeric'}).format(dateOf(k));
+function applySpecial(k,list){if(wdOf(k)===2&&pDay(k)<=7){list=list.filter(x=>x.h!=='fun'&&x.h!=='doc').concat([{id:'smusic',t:'19:30',e:'🎵',l:'آپدیت فلش موزیک (۲ ساعت)',c:'fun',h:'',n:'ماهی یک بار: آهنگ‌های تازه را پیدا کن، لیست‌ها را مرتب کن و روی فلش بریز. تا ۲۱:۳۰.'}])}
+  const s=SPECIAL[k];if(!s)return list;let L=list.map(x=>({...x}));
   if(s.rm)L=L.filter(x=>!s.rm.some(r=>x.h===r||x.id===r));
   if(s.love){let f=false;L=L.map(x=>{if(x.c!=='love'||f)return x;f=true;return{...x,e:s.love[0],l:s.love[1],n:s.love[2]}})}
   (s.add||[]).forEach(([t,e,l,c,n],i)=>L.push({id:'s'+t.replace(':','')+i,t,e,l,c,h:'',n:n||''}));return L}
@@ -647,7 +654,7 @@ const M369={from:'2026-12-22',to:'2027-01-11'};
 const in369=k=>k>=M369.from&&k<=M369.to,day369=k=>Math.round((dateOf(k)-dateOf(M369.from))/864e5)+1;
 const sen369=()=>settings().m369||'';
 function items369(k,base){if(!in369(k)||base.some(x=>x.id&&x.id.startsWith('m369')))return[];const n=fa(day369(k)),q=sen369(),qs=q?`«${q}»`:'جمله‌ات';
-  const last=base.filter(x=>x.h==='sleep23').map(x=>x.t)[0]||'23:00',nt=last>'23:00'?'23:20':last==='23:15'?'22:58':'22:40';
+  const nt=({3:'22:58',4:'22:22',5:'23:20'})[wdOf(k)]||'22:12';
   return[{id:'m369a',t:'06:56',e:'✨',l:`۳-۶-۹: ${qs} ۳ بار بنویس`,c:'chakra',h:'',n:`روز ${n} از ۲۱ · صبح، ۳ بار با دست روی کاغذ بنویس و حسش کن.\nجمله را در کارت «۳-۶-۹» بالای صفحه‌ی امروز می‌نویسی و عوض می‌کنی.`},
    {id:'m369b',t:'14:25',e:'✨',l:`۳-۶-۹: ${qs} ۶ بار بنویس`,c:'chakra',h:'',n:`روز ${n} از ۲۱ · عصر، ۶ بار بنویس.`},
    {id:'m369c',t:nt,e:'✨',l:`۳-۶-۹: ${qs} ۹ بار بنویس`,c:'chakra',h:'',n:`روز ${n} از ۲۱ · شب، قبل از خواب ۹ بار بنویس و با همان حس بخواب.`}]}
@@ -946,25 +953,36 @@ const wkLabel=w=>{const t=weekStartOf(today());return w===t?'این هفته':w=
 function bucketRow(it){const done=bDone(it),pl=placed(it);
   const meta=pl?`📅 ${it.at.k===today()?'امروز':it.at.k===shift(today(),1)?'فردا':fmt(it.at.k,{weekday:'long',day:'numeric',month:'long'})} · ${faT(it.at.t)}`:it.wk?'📌 '+wkLabel(it.wk):'';
   return`<div class="bk ${done?'done':''}"><input type="checkbox" data-bdone="${it.id}" ${done?'checked':''} aria-label="انجام شد"><button class="t" data-bopen="${it.id}"><span class="be">${it.e}</span><span class="bt">${esc(it.t)}${meta?`<small>${meta}</small>`:''}${it.note?`<small>${esc(it.note)}</small>`:''}</span></button>${!done&&!pl?`<button class="go" data-bopen="${it.id}">📅 بچین</button>`:''}</div>`}
+let bTab=(()=>{try{return localStorage.getItem('mona-btab')||'me'}catch(e){return 'me'}})();
+const shopDoc=()=>({items:((docs.get('shop')||{}).items||[]).map(x=>({...x}))});
 function bucketView(){
-  const items=bucket(),open=items.filter(x=>!bDone(x)),done=items.filter(bDone);
-  const ideas=open.filter(x=>!placed(x)&&!x.wk),loveI=ideas.filter(x=>x.c==='love'),other=ideas.filter(x=>x.c!=='love'),weeks=open.filter(x=>!placed(x)&&x.wk).sort((a,b)=>a.wk<b.wk?-1:1),days=open.filter(placed).sort((a,b)=>(a.at.k+a.at.t)<(b.at.k+b.at.t)?-1:1);
-  $('v-bucket').innerHTML=`<h1>🪣 باکت‌لیست</h1>
-  <div class="card"><div class="inline" style="margin:0"><input class="field" id="bNew" placeholder="${bLove?'یک ایده برای وقت دونفره بنویس…':'ایده یا تجربه‌ای را که دوست داری بنویس…'}" enterkeyhint="done"><button class="btn" id="bAdd">افزودن</button></div>
-   <div class="seg2b"><button class="${bLove?'':'on'}" data-bl="0">💭 ایده‌ی شخصی</button><button class="${bLove?'on':''}" data-bl="1">💞 دونفره</button></div></div>
+  const tabs=[['me','💭 ایده‌های من'],['love','💞 دونفره'],['shop','🛒 لیست خرید']];
+  const head=`<h1>🪣 باکت‌لیست</h1><div class="btabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${bTab===k}" class="${bTab===k?'on':''}" data-bt="${k}">${l}</button>`).join('')}</div>`;
+  if(bTab==='shop'){const S=shopDoc().items,open=S.filter(x=>!x.done),got=S.filter(x=>x.done);
+    $('v-bucket').innerHTML=head+`<div class="card"><div class="inline" style="margin:0"><input class="field" id="sNew" placeholder="چه چیزی باید بخری؟ مثلاً شیر، ۲ کیلو سیب" enterkeyhint="done"><button class="btn" id="sAdd">افزودن</button></div></div>
+     ${open.length?`<div class="card shop">${open.map(x=>`<label class="si"><input type="checkbox" data-sdone="${x.id}"><span>${esc(x.t)}</span><button class="mx" data-sdel="${x.id}" aria-label="حذف">×</button></label>`).join('')}</div>`:'<div class="empty" style="padding:12px">لیست خرید خالی است.</div>'}
+     ${got.length?`<div class="sec">✅ خریده‌شده <button class="btn sm" id="sClear">پاک کردن (${fa(got.length)})</button></div><div class="card shop">${got.map(x=>`<label class="si dn"><input type="checkbox" checked data-sdone="${x.id}"><span>${esc(x.t)}</span></label>`).join('')}</div>`:''}`;return}
+  const love=bTab==='love',mine=x=>love?x.c==='love':x.c!=='love';
+  const items=bucket().filter(mine),open=items.filter(x=>!bDone(x)),done=items.filter(bDone);
+  const ideas=open.filter(x=>!placed(x)&&!x.wk),weeks=open.filter(x=>!placed(x)&&x.wk).sort((a,b)=>a.wk<b.wk?-1:1),days=open.filter(placed).sort((a,b)=>(a.at.k+a.at.t)<(b.at.k+b.at.t)?-1:1);
+  $('v-bucket').innerHTML=head+`<div class="card"><div class="inline" style="margin:0"><input class="field" id="bNew" placeholder="${love?'یک ایده برای وقت دونفره بنویس…':'ایده یا تجربه‌ای را که دوست داری بنویس…'}" enterkeyhint="done"><button class="btn" id="bAdd">افزودن</button></div></div>
   ${days.length?`<div class="sec">📅 در برنامه</div>${days.map(bucketRow).join('')}`:''}
   ${weeks.length?`<div class="sec">📌 برای هفته‌ها</div>${weeks.map(bucketRow).join('')}`:''}
-  ${loveI.length?`<div class="sec">💞 ایده‌های دونفره <small style="font-weight:500">${fa(loveI.length)}</small></div>${loveI.map(bucketRow).join('')}`:''}
-  <div class="sec">💭 ایده‌ها <small style="font-weight:500">${fa(other.length)}</small></div>${other.length?other.map(bucketRow).join(''):'<div class="empty" style="padding:12px">هر ایده‌ای داری، در کادر بالا بنویس.</div>'}
+  <div class="sec">${love?'💞 ایده‌های دونفره':'💭 ایده‌ها'} <small style="font-weight:500">${fa(ideas.length)}</small></div>${ideas.length?ideas.map(bucketRow).join(''):'<div class="empty" style="padding:12px">هر ایده‌ای داری، در کادر بالا بنویس.</div>'}
   ${done.length?`<div class="sec">✅ انجام‌شده <button class="btn sm" id="bShowDone">${showDone?'پنهان کن':'نشان بده ('+fa(done.length)+')'}</button></div>${showDone?done.map(bucketRow).join(''):''}`:''}`;
 }
-function addBucket(){const v=$('bNew').value.trim();if(!v)return;const[e,t]=splitEmoji(v);const items=bucket();items.unshift({id:Date.now().toString(36),e,t,note:'',created:Date.now(),done:false,at:null,wk:null,c:bLove?'love':'fun'});saveBucket(items);toast('ایده به فهرست اضافه شد.');bucketView();$('bNew').focus()}
-$('v-bucket').addEventListener('keydown',ev=>{if(ev.target.id==='bNew'&&ev.key==='Enter')addBucket()});
+function addShop(){const v=$('sNew').value.trim();if(!v)return;const S=shopDoc();v.split(/[،,\n]+/).map(x=>x.trim()).filter(Boolean).forEach((t,i)=>S.items.unshift({id:(Date.now()+i).toString(36),t,done:false}));put('shop',S);bucketView();$('sNew').focus()}
+function addBucket(){const v=$('bNew').value.trim();if(!v)return;const[e,t]=splitEmoji(v);const items=bucket();items.unshift({id:Date.now().toString(36),e,t,note:'',created:Date.now(),done:false,at:null,wk:null,c:bTab==='love'?'love':'fun'});saveBucket(items);toast('ایده به فهرست اضافه شد.');bucketView();$('bNew').focus()}
+$('v-bucket').addEventListener('keydown',ev=>{if(ev.target.id==='bNew'&&ev.key==='Enter')addBucket();if(ev.target.id==='sNew'&&ev.key==='Enter')addShop()});
 $('v-bucket').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.bl){bLove=b.dataset.bl==='1';return bucketView()}
+  if(b.dataset.bt){bTab=b.dataset.bt;try{localStorage.setItem('mona-btab',bTab)}catch(e){}return bucketView()}
+  if(b.id==='sAdd')return addShop();
+  if(b.id==='sClear'){const S=shopDoc();S.items=S.items.filter(x=>!x.done);put('shop',S);return bucketView()}
+  if(b.dataset.sdel){ev.preventDefault();const S=shopDoc();S.items=S.items.filter(x=>x.id!==b.dataset.sdel);put('shop',S);return bucketView()}
   if(b.id==='bAdd')return addBucket();if(b.id==='bShowDone'){showDone=!showDone;return bucketView()}
   if(b.dataset.bopen)return openBucket(b.dataset.bopen)});
-$('v-bucket').addEventListener('change',ev=>{const id=ev.target.dataset.bdone;if(!id)return;toggleBucketDone(id,ev.target.checked);rerender()});
+$('v-bucket').addEventListener('change',ev=>{const sid=ev.target.dataset.sdone;if(sid){const S=shopDoc(),x=S.items.find(i=>i.id===sid);if(x){x.done=ev.target.checked;put('shop',S)}return bucketView()}
+  const id=ev.target.dataset.bdone;if(!id)return;toggleBucketDone(id,ev.target.checked);rerender()});
 function toggleBucketDone(id,on){const items=bucket(),it=items.find(x=>x.id===id);if(!it)return;
   if(placed(it)){const d=dayDoc(it.at.k);d.done[bPid(it)]=on;saveDay(it.at.k,d)}it.done=on;saveBucket(items);if(on)toast('🎉 انجام شد و به «انجام‌شده‌ها» رفت.')}
 function openBucket(id){const it=bucket().find(x=>x.id===id);if(!it)return;const t=today(),ws=weekStartOf(t);
@@ -1244,6 +1262,13 @@ if(location.hash==='#s')history.replaceState(null,'',location.pathname+location.
   const r=docs.get('routines');if(r){const cats=JSON.parse(JSON.stringify(DEF_ROUT));(r.cats||[]).forEach(([c,em,items])=>items.forEach(it=>{if(String(it[0]).startsWith('r')){let cc=cats.find(z=>z[0]===c);if(!cc){cc=[c,em,[]];cats.push(cc)}cc[2].push(it)}}));put('routines',{cats})}
   const t=today(),T=defTpl();[...docs.keys()].filter(id=>id.startsWith('d-')&&id.slice(2)>=t).forEach(id=>{const k=id.slice(2),d=docs.get(id);if(d&&d.plan){const keep=d.plan.filter(x=>x.b||String(x.id).startsWith('u'));const o={...d,plan:applySpecial(k,T.days[wdOf(k)]).map(x=>({...x})).concat(keep)};put(id,o)}});
   put('settings',{...(docs.get('settings')||{custom:[]}),tplVer:TPL_VER});})();
+(function seedLetter(){const st=settings();if(st.letterSeed)return;const items=bucket(),now=Date.now();
+  const L={id:'letter'+now.toString(36),e:'💌',t:'نوشتن نامه به خودم',note:'۲۶ آذر',created:now,done:false,at:null,wk:null,c:'fun'};
+  if(today()<='2026-12-17')placeOn(L,'2026-12-17','13:35','fun');
+  items.unshift(L);
+  if(!items.some(x=>x.t.includes('۳۰ چیز')))items.unshift({id:'joy'+now.toString(36),e:'📝',t:'آماده کردن فهرست ۳۰ چیزی که خوشحالم می‌کند',note:'',created:now,done:false,at:null,wk:null,c:'fun'});
+  saveBucket(items);put('settings',{...settings(),letterSeed:1})})();
+(function seedMona(){const st=settings();if(st.monaSeed)return;const items=bucket();if(!items.some(x=>x.t.includes('مونالیزا')))items.unshift({id:'mona'+Date.now().toString(36),e:'🎨',t:'ساخت یک آلبوم مونالیزا',note:'',created:Date.now(),done:false,at:null,wk:null,c:'fun'});saveBucket(items);put('settings',{...settings(),monaSeed:1})})();
 (function seedLove(){const st=settings();if(st.loveSeed)return;const items=bucket(),now=Date.now();
   [['🚡','تله‌کابین توچال'],['🧺','پیک‌نیک غروب'],['🍳','یک شام با هم آشپزی کنیم'],['🎳','بولینگ'],['📸','عکاسی شهری با هم'],['🏺','کارگاه سفال'],['🌌','تماشای ستاره بیرون شهر'],['🎡','شهربازی'],['♨️','چشمه‌ی آب گرم']]
    .forEach(([e,t],i)=>{if(!items.some(x=>x.t===t))items.push({id:(now+i).toString(36),e,t,note:'',created:now,done:false,at:null,wk:null,c:'love'})});
