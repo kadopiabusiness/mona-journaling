@@ -354,6 +354,9 @@ details.chak{background:color-mix(in srgb,var(--cc) 8%,var(--card));border-color
 .c369{background:linear-gradient(150deg,color-mix(in srgb,#a78bfa 14%,var(--card)),var(--card) 70%);border-color:color-mix(in srgb,#a78bfa 35%,var(--line))}.bar369{height:6px;border-radius:9px;background:var(--chip);overflow:hidden}.bar369 span{display:block;height:100%;background:#8b5cf6;border-radius:9px}
 .btabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--chip);border-radius:14px;padding:4px;margin:-8px 0 16px}.btabs button{border:0;background:none;border-radius:11px;min-height:40px;font-size:13.5px;color:var(--soft);font-weight:600}.btabs button.on{background:var(--card);color:var(--ink);font-weight:800;box-shadow:var(--shadow)}
 .shop{padding:6px 16px}.si{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--line);position:relative;padding-inline-end:36px}.si:first-child{border-top:0}.si input{width:22px;height:22px;accent-color:var(--acc)}.si span{flex:1;font-size:15px}.si.dn span{color:var(--soft);text-decoration:line-through}.si .mx{top:8px}
+.btabs{grid-template-columns:repeat(4,1fr)}.btabs button{font-size:12.5px}
+.mlist{padding:4px 14px}.mrow{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);position:relative}.mrow:first-child{border-top:0}.mrow .bt b{display:block;font-size:14.5px}.mrow .bt small{display:block;color:var(--soft);font-size:12.5px}.mrow.done .bt b{color:var(--soft)}
+.mact{display:flex;gap:4px;align-items:center;flex:none}.mact .mx{position:static}.mprog{height:5px;border-radius:9px;background:var(--chip);margin:6px 0 2px;overflow:hidden}.mprog span{display:block;height:100%;background:var(--acc)}
 </style>
 </head>
 <body>
@@ -567,6 +570,7 @@ function defTpl(){
     M('12:30','l');
     A('12:50','🐟','کپسول امگا۳','supp','omega','یک روز در میان؛ بعد از ناهار، با غذای چرب‌دار بهتر جذب می‌شود.',{alt:1});
     if(!wed&&!fri)A('13:00','🧽','جمع کردن آشپزخانه','home','','ظرف‌ها همان موقع.');
+    A('13:12','🧠','خطای شناختی امروز: {bias}','rest','','{biasN}');
     A('13:15','😌','استراحت و هضم غذا','rest','','💧 لیوان ۵. چرت حداکثر ۲۰ دقیقه. اینستاگرام و بازی فقط همین زمان.');
     A('14:05',ch.e,`تمرین چاکرای ${ch.n} (۲۰ دقیقه)`,'chakra','chakra',`آسانا: ${ch.a}\n\nکارهای امروز: ${ch.d}\nغذای هم‌رنگ: ${ch.f}\n\nهوئوپونوپونو: ${ch.h}\n\nجمله‌ها: ${ch.s}`,{col:ch.col});
     if(!fri)A('14:30','🎁',`کادوپیا (${KAD[w]})`,'work','kadopia','۳ بلوک ۵۰/۱۰. قبل از هر بلوک یک خروجی مشخص بنویس. 💧 لیوان ۶');
@@ -611,7 +615,7 @@ function defTpl(){
       A(wed?'22:18':'22:05','🦷','مسواک و نخ دندان','care','floss','');
       A(wed?'22:21':'22:10','🤍','جمله‌ی آرامش + 💞 مرور شب','night','','جمله را بخوان و کارت «مرور شب» را پر کن، بعد گوشی را دور از تخت بگذار.');
       A('22:15','📴','بدون صفحه‌نمایش','night','screenoff','حالت خواب گوشی تا ۰۷:۰۰.');
-      A(wed?'22:24':'22:16','📖',wed?'کتاب خواندن (۲۰ دقیقه)':'کتاب خواندن (۳۰ دقیقه)','chakra','yoga','کتاب کاغذی، با نور کم. یوگای روز را در «تمرین چاکرا» انجام می‌دهی.');
+      A(wed?'22:24':'22:16','📖',wed?'کتاب خواندن: {book} (۲۰ دقیقه)':'کتاب خواندن: {book} (۳۰ دقیقه)','chakra','yoga','کتاب کاغذی، با نور کم. یوگای روز را در «تمرین چاکرا» انجام می‌دهی.');
       A('22:45','🛌','رفتن به تخت','night','','نور کم، اتاق خنک.');
       A('23:00','😴','خواب','night','sleep23','');
     }
@@ -619,7 +623,7 @@ function defTpl(){
   }
   return{v:TPL_VER,days};
 }
-const TPL_VER=6;
+const TPL_VER=7;
 
 /* روزهای خاص تا آخر سال (فقط وقتی آن روز برنامه‌ی جداگانه ندارد) */
 const MOONN='برو ارتفاع (کوهسار یا هر جای بلند) · لباس گرم و فلاسک چای · فردا بیداری ۰۷:۰۰ اشکالی ندارد.';
@@ -666,7 +670,41 @@ function freezePast(){const t=today(),T=tpl(),ks=new Set();docs.forEach((v,id)=>
 /* تغییر برنامه‌ی همیشگیِ روزهای هفته‌ی wds، از امروز به بعد */
 function editTpl(wds,fn){freezePast();const T=JSON.parse(JSON.stringify(tpl()));wds.forEach(w=>T.days[w]=fn(T.days[w]||[],w));put('tpl',T);
   const t=today();[...docs.keys()].filter(id=>id.startsWith('d-')&&id.slice(2)>=t&&wds.includes(wdOf(id.slice(2)))).forEach(id=>{const k=id.slice(2),d=dayDoc(k);if(d.plan){d.plan=fn(d.plan,wdOf(k));saveDay(k,d)}})}
-const fill=(l,k)=>l.replace('{doc}',()=>{const w=Math.floor((dateOf(k)-WEEK0)/6048e5);return DOCS[w]||'یک مستند به انتخاب خودت'}).replace('{chore}',CHORE[wdOf(k)]).replace('{monthly}',()=>MONTHLY[Math.min(3,Math.floor((pparts(dateOf(k)).day-1)/7))]);
+const BIAS=[
+['لنگر انداختن','اولین عددی که می‌شنوی، قضاوت بعدی‌ات را به سمت خودش می‌کشد.','قبل از قیمت دادن یا قبول کردن قیمت، از خودت بپرس: اگر آن عدد اول را نشنیده بودم، چه می‌گفتم؟'],
+['در دسترس بودن','چیزی که راحت‌تر به یاد می‌آید (مثلاً خبرهای پرسروصدا)، محتمل‌تر به نظر می‌رسد.','امروز یک ترس یا نگرانی را با آمار واقعی‌اش مقایسه کن.'],
+['سوگیری تأیید','دنبال شواهدی می‌گردیم که باور قبلی‌مان را تأیید کند و بقیه را نمی‌بینیم.','برای یکی از باورهایت، عمداً یک دلیل مخالف پیدا کن.'],
+['هزینه‌ی ازدست‌رفته','کاری را ادامه می‌دهیم فقط چون قبلاً برایش وقت یا پول گذاشته‌ایم.','بپرس: اگر امروز از صفر شروع می‌کردم، باز هم این را انتخاب می‌کردم؟'],
+['اثر هاله','یک ویژگی خوب (مثلاً ظاهر یا برند) باعث می‌شود بقیه‌ی ویژگی‌ها را هم خوب ببینیم.','یک آدم یا محصول را، ویژگی به ویژگی جدا قضاوت کن.'],
+['خطای برنامه‌ریزی','زمان و هزینه‌ی کارها را کمتر از واقع تخمین می‌زنیم.','برای کار مهم امروز، تخمینت را ۱.۵ برابر کن و ببین درست‌تر بود یا نه.'],
+['زیان‌گریزی','درد از دست دادن چیزی تقریباً دو برابر لذت به دست آوردن همان مقدار است.','یک تصمیمی را که از ترس ضرر عقب انداخته‌ای، یک بار هم از زاویه‌ی سود ببین.'],
+['اثر قاب‌بندی','«۹۰٪ موفقیت» و «۱۰٪ شکست» یکی‌اند، اما تصمیم متفاوتی می‌گیریم.','یک خبر یا پیشنهاد امروز را با قاب مخالفش دوباره بخوان.'],
+['اعتمادبه‌نفس بیش از حد','بیشتر از آنچه واقعاً می‌دانیم، به دانسته‌هایمان مطمئنیم.','قبل از یک پیش‌بینی، بنویس چند درصد مطمئنی؛ بعداً چک کن.'],
+['سوگیری پس‌نگری','بعد از اتفاق، فکر می‌کنیم «از اول معلوم بود».','پیش‌بینی‌هایت را قبل از نتیجه یادداشت کن.'],
+['اثر دانینگ-کروگر','کسی که کم می‌داند، توانایی‌اش را بیشتر از واقع می‌بیند؛ متخصص گاهی کمتر.','در موضوعی که تازه یاد گرفته‌ای، یک سؤال سخت از خودت بپرس.'],
+['اثر واگن','چیزی را باور یا انتخاب می‌کنیم چون بقیه این کار را کرده‌اند.','یک ترند امروز را پیدا کن و بپرس: من خودم واقعاً این را می‌خواهم؟'],
+['سوگیری وضع موجود','گزینه‌ی «تغییر نده» را بیش از حد ترجیح می‌دهیم.','یک عادت یا اشتراک قدیمی را دوباره بسنج.'],
+['غفلت از نرخ پایه','جزئیات جذاب را می‌بینیم و آمار کلی را فراموش می‌کنیم.','قبل از قضاوت درباره‌ی یک مورد خاص، بپرس: معمولاً چند درصد این‌طورند؟'],
+['خطای قمارباز','فکر می‌کنیم بعد از چند بار شیر، نوبت خط است؛ اتفاق‌های مستقل حافظه ندارند.','یک جا که «نوبتش رسیده» فکر کردی، دوباره نگاه کن.'],
+['بازگشت به میانگین','بعد از یک نتیجه‌ی خیلی خوب یا خیلی بد، دفعه‌ی بعد معمولاً به حالت عادی برمی‌گردد؛ ربطی به تشویق یا تنبیه ندارد.','یک روز خیلی خوب یا بد را با میانگین هفته‌ات مقایسه کن.'],
+['قانون اعداد کوچک','از نمونه‌های کم، نتیجه‌ی کلی می‌گیریم.','قبل از نتیجه گرفتن از ۲ یا ۳ تجربه، بپرس نمونه کافی است؟'],
+['خطای عطف (مسئله‌ی لیندا)','یک داستان دقیق‌تر را محتمل‌تر می‌دانیم، در حالی که هر جزئیات اضافه احتمال را کمتر می‌کند.','یک داستان جذاب را به اجزایش بشکن و احتمال هر جزء را بسنج.'],
+['اثر مالکیت','چیزی که مال ماست را بیشتر از ارزش واقعی‌اش قیمت می‌گذاریم.','یک وسیله‌ی خانه را با این سؤال ببین: اگر نداشتمش، با این قیمت می‌خریدمش؟'],
+['سوگیری حال','لذت امروز را به سود بزرگ‌تر فردا ترجیح می‌دهیم.','امروز یک کار ۱۰ دقیقه‌ای برای «مونای آینده» انجام بده.'],
+['خطای بنیادین اسناد','رفتار بقیه را به شخصیتشان نسبت می‌دهیم، رفتار خودمان را به شرایط.','وقتی از کسی دلخور شدی، یک دلیل موقعیتی برای رفتارش پیدا کن.'],
+['سوگیری خودخدمتی','موفقیت را به خودمان و شکست را به شرایط نسبت می‌دهیم.','یک موفقیت امروز را با سهم شانس و دیگران ببین.'],
+['اثر نورافکن','فکر می‌کنیم بقیه خیلی بیشتر از واقع ما را می‌بینند و قضاوت می‌کنند.','یک کاری که از خجالت نمی‌کنی، امروز امتحان کن.'],
+['سوگیری بازمانده','فقط موفق‌ها را می‌بینیم و آن‌هایی که شکست خوردند و دیده نشدند را فراموش می‌کنیم.','پشت یک داستان موفقیت، بپرس چند نفر همین کار را کردند و نشد؟'],
+['قاعده‌ی اوج-پایان','یک تجربه را با اوجش و پایانش به یاد می‌آوریم، نه با میانگین آن.','امشب را با یک پایان خوب تمام کن.'],
+['آنچه می‌بینی همه‌چیز است','با همان اطلاعات کمی که داریم، داستان کامل می‌سازیم و به اطلاعات غایب فکر نمی‌کنیم.','قبل از یک تصمیم بنویس: چه چیزی را نمی‌دانم؟'],
+['اثر آشنایی','چیزی را که بیشتر دیده‌ایم، بیشتر دوست داریم.','یک انتخاب امروز (آهنگ، برند، غذا) را فقط از روی کیفیتش بسنج.'],
+['سوگیری منفی‌نگری','اتفاق‌های بد خیلی بیشتر از اتفاق‌های خوب در ذهن می‌مانند.','سه اتفاق خوب امروز را بنویس.'],
+['توهم کنترل','فکر می‌کنیم روی نتیجه‌هایی که شانسی‌اند، کنترل داریم.','کارهای امروز را به دو دسته تقسیم کن: دست من است / دست من نیست.'],
+['اثر حقیقت ظاهری','جمله‌ای که زیاد تکرار شده، درست‌تر به نظر می‌رسد.','یک «همه می‌دانند که…» را امروز جست‌وجو و منبعش را پیدا کن.']];
+const biasOf=k=>BIAS[((Math.round((dateOf(k)-START)/864e5))%BIAS.length+BIAS.length)%BIAS.length];
+const mediaDoc=()=>({items:((docs.get('media')||{}).items||[]).map(x=>({...x}))});
+const curBook=()=>{const b=mediaDoc().items.find(x=>x.ty==='book'&&x.st==='doing');return b?b.t:''};
+const fill=(l,k)=>l.replace('{bias}',()=>biasOf(k)[0]).replace('{biasN}',()=>{const b=biasOf(k);return b[1]+'\n\nتمرین امروز: '+b[2]+'\n\nاز کتاب «تفکر، سریع و کند» (دنیل کانمن)'}).replace('{book}',()=>curBook()?'«'+curBook()+'»':'کتاب').replace('{doc}',()=>{const w=Math.floor((dateOf(k)-WEEK0)/6048e5);return DOCS[w]||'یک مستند به انتخاب خودت'}).replace('{chore}',CHORE[wdOf(k)]).replace('{monthly}',()=>MONTHLY[Math.min(3,Math.floor((pparts(dateOf(k)).day-1)/7))]);
 const entries=()=>[...docs].filter(([id])=>id.startsWith('en-')).map(([id,v])=>({id,...v})).sort((a,b)=>b.ts-a.ts);
 const kOf=ts=>keyOf(new Date(ts));
 function autoOn(d,h,k){
@@ -956,8 +994,17 @@ function bucketRow(it){const done=bDone(it),pl=placed(it);
 let bTab=(()=>{try{return localStorage.getItem('mona-btab')||'me'}catch(e){return 'me'}})();
 const shopDoc=()=>({items:((docs.get('shop')||{}).items||[]).map(x=>({...x}))});
 function bucketView(){
-  const tabs=[['me','💭 ایده‌های من'],['love','💞 دونفره'],['shop','🛒 لیست خرید']];
+  const tabs=[['me','💭 ایده‌ها'],['love','💞 دونفره'],['media','📚 خواندنی'],['shop','🛒 خرید']];
   const head=`<h1>🪣 باکت‌لیست</h1><div class="btabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${bTab===k}" class="${bTab===k?'on':''}" data-bt="${k}">${l}</button>`).join('')}</div>`;
+  if(bTab==='media'){const M=mediaDoc().items,TY=MTY,row=x=>{const ty=TY[x.ty]||TY.book;return`<div class="mrow ${x.st}"><span class="be">${ty[0]}</span><div class="bt"><b>${esc(x.t)}</b>${x.by?`<small>${esc(x.by)}</small>`:''}${x.note?`<small>${esc(x.note)}</small>`:''}${x.total?`<div class="mprog"><span style="width:${Math.round((x.prog||0)/x.total*100)}%"></span></div><small>${fa(x.prog||0)} از ${fa(x.total)} ${ty[2]}</small>`:''}</div>
+      <div class="mact">${x.st==='todo'?`<button class="btn sm" data-mst="${x.id}" data-to="doing">شروع</button>`:x.st==='doing'?`${x.total?`<button class="btn sm" data-mp="${x.id}">+۱</button>`:''}<button class="btn sm" data-mst="${x.id}" data-to="done">تمام شد</button>`:`<button class="btn sm" data-mst="${x.id}" data-to="todo">↩️</button>`}<button class="mx" data-mdel2="${x.id}" aria-label="حذف">×</button></div></div>`};
+    const doing=M.filter(x=>x.st==='doing'),todo=M.filter(x=>x.st==='todo'),done=M.filter(x=>x.st==='done');
+    $('v-bucket').innerHTML=head+`<div class="card"><div class="inline" style="margin:0"><input class="field" id="mNew" placeholder="اسم کتاب، فیلم، تئاتر یا دوره…" enterkeyhint="done"><button class="btn" id="mAdd">افزودن</button></div>
+      <div class="seg2b">${Object.entries(TY).map(([k,v])=>`<button class="${mTy===k?'on':''}" data-mty="${k}">${v[0]} ${v[1]}</button>`).join('')}</div></div>
+     ${doing.length?`<div class="sec">▶️ در حال انجام</div><div class="card mlist">${doing.map(row).join('')}</div>`:''}
+     <div class="sec">📌 صف <small style="font-weight:500">${fa(todo.length)}</small></div>${todo.length?`<div class="card mlist">${todo.map(row).join('')}</div>`:'<div class="empty" style="padding:12px">چیزی در صف نیست.</div>'}
+     ${done.length?`<details class="sub"><summary>✅ تمام‌شده (${fa(done.length)})</summary><div class="card mlist">${done.map(row).join('')}</div></details>`:''}
+     <p class="note">کتابی که «در حال خواندن» است، اسمش در آیتم «کتاب خواندن» شب‌ها می‌آید.</p>`;return}
   if(bTab==='shop'){const S=shopDoc().items,open=S.filter(x=>!x.done),got=S.filter(x=>x.done);
     $('v-bucket').innerHTML=head+`<div class="card"><div class="inline" style="margin:0"><input class="field" id="sNew" placeholder="چه چیزی باید بخری؟ مثلاً شیر، ۲ کیلو سیب" enterkeyhint="done"><button class="btn" id="sAdd">افزودن</button></div></div>
      ${open.length?`<div class="card shop">${open.map(x=>`<label class="si"><input type="checkbox" data-sdone="${x.id}"><span>${esc(x.t)}</span><button class="mx" data-sdel="${x.id}" aria-label="حذف">×</button></label>`).join('')}</div>`:'<div class="empty" style="padding:12px">لیست خرید خالی است.</div>'}
@@ -971,12 +1018,21 @@ function bucketView(){
   <div class="sec">${love?'💞 ایده‌های دونفره':'💭 ایده‌ها'} <small style="font-weight:500">${fa(ideas.length)}</small></div>${ideas.length?ideas.map(bucketRow).join(''):'<div class="empty" style="padding:12px">هر ایده‌ای داری، در کادر بالا بنویس.</div>'}
   ${done.length?`<div class="sec">✅ انجام‌شده <button class="btn sm" id="bShowDone">${showDone?'پنهان کن':'نشان بده ('+fa(done.length)+')'}</button></div>${showDone?done.map(bucketRow).join(''):''}`:''}`;
 }
+const MTY={book:['📖','کتاب','فصل'],movie:['🎬','فیلم','قسمت'],theater:['🎭','تئاتر',''],course:['🎓','دوره','جلسه']};let mTy='book';
+function addMedia(){const v=$('mNew').value.trim();if(!v)return;const M=mediaDoc();M.items.push({id:Date.now().toString(36),ty:mTy,t:v,by:'',note:'',st:'todo'});put('media',M);bucketView();$('mNew').focus()}
 function addShop(){const v=$('sNew').value.trim();if(!v)return;const S=shopDoc();v.split(/[،,\n]+/).map(x=>x.trim()).filter(Boolean).forEach((t,i)=>S.items.unshift({id:(Date.now()+i).toString(36),t,done:false}));put('shop',S);bucketView();$('sNew').focus()}
 function addBucket(){const v=$('bNew').value.trim();if(!v)return;const[e,t]=splitEmoji(v);const items=bucket();items.unshift({id:Date.now().toString(36),e,t,note:'',created:Date.now(),done:false,at:null,wk:null,c:bTab==='love'?'love':'fun'});saveBucket(items);toast('ایده به فهرست اضافه شد.');bucketView();$('bNew').focus()}
-$('v-bucket').addEventListener('keydown',ev=>{if(ev.target.id==='bNew'&&ev.key==='Enter')addBucket();if(ev.target.id==='sNew'&&ev.key==='Enter')addShop()});
+$('v-bucket').addEventListener('keydown',ev=>{if(ev.target.id==='mNew'&&ev.key==='Enter')addMedia();if(ev.target.id==='bNew'&&ev.key==='Enter')addBucket();if(ev.target.id==='sNew'&&ev.key==='Enter')addShop()});
 $('v-bucket').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.bt){bTab=b.dataset.bt;try{localStorage.setItem('mona-btab',bTab)}catch(e){}return bucketView()}
   if(b.id==='sAdd')return addShop();
+  if(b.id==='mAdd')return addMedia();
+  if(b.dataset.mty){mTy=b.dataset.mty;return bucketView()}
+  if(b.dataset.mst||b.dataset.mp||b.dataset.mdel2){const M=mediaDoc(),x=M.items.find(i=>i.id===(b.dataset.mst||b.dataset.mp||b.dataset.mdel2));if(!x)return;
+    if(b.dataset.mdel2){if(!delOk())return;M.items=M.items.filter(i=>i!==x)}
+    else if(b.dataset.mp){x.prog=Math.min(x.total,(x.prog||0)+1);if(x.prog===x.total){x.st='done';toast('🎉 تمام شد!')}}
+    else{x.st=b.dataset.to;if(x.st==='doing'&&x.ty==='book')M.items.forEach(i=>{if(i!==x&&i.ty==='book'&&i.st==='doing')i.st='todo'})}
+    put('media',M);return bucketView()}
   if(b.id==='sClear'){const S=shopDoc();S.items=S.items.filter(x=>!x.done);put('shop',S);return bucketView()}
   if(b.dataset.sdel){ev.preventDefault();const S=shopDoc();S.items=S.items.filter(x=>x.id!==b.dataset.sdel);put('shop',S);return bucketView()}
   if(b.id==='bAdd')return addBucket();if(b.id==='bShowDone'){showDone=!showDone;return bucketView()}
@@ -1262,6 +1318,15 @@ if(location.hash==='#s')history.replaceState(null,'',location.pathname+location.
   const r=docs.get('routines');if(r){const cats=JSON.parse(JSON.stringify(DEF_ROUT));(r.cats||[]).forEach(([c,em,items])=>items.forEach(it=>{if(String(it[0]).startsWith('r')){let cc=cats.find(z=>z[0]===c);if(!cc){cc=[c,em,[]];cats.push(cc)}cc[2].push(it)}}));put('routines',{cats})}
   const t=today(),T=defTpl();[...docs.keys()].filter(id=>id.startsWith('d-')&&id.slice(2)>=t).forEach(id=>{const k=id.slice(2),d=docs.get(id);if(d&&d.plan){const keep=d.plan.filter(x=>x.b||String(x.id).startsWith('u'));const o={...d,plan:applySpecial(k,T.days[wdOf(k)]).map(x=>({...x})).concat(keep)};put(id,o)}});
   put('settings',{...(docs.get('settings')||{custom:[]}),tplVer:TPL_VER});})();
+(function seedMedia(){const st=settings();if(st.mediaSeed)return;const M=mediaDoc(),now=Date.now();
+  [['course','نظریه‌ی بازی‌ها','دوره‌ی ۲۴ جلسه‌ای پروفسور بن پولاک (دانشگاه ییل، ECON 159)','شروع یادگیری',24,'todo'],
+   ['book','تفکر، سریع و کند','دنیل کانمن','همراه با «خطای شناختی امروز» هر روز ظهر',0,'doing'],
+   ['book','تاریخچه‌ای کوچک از فلسفه','نایجل واربرتون','۴۰ فصل کوتاه؛ شروع تاریخ فلسفه',0,'todo'],
+   ['book','چرا ملت‌ها شکست می‌خورند','دارون عجم‌اوغلو و جیمز رابینسون','',0,'todo'],
+   ['book','داستان هنر','ارنست گامبریچ','برای تاریخ هنر',0,'todo'],
+   ['book','چطور با آمار دروغ بگوییم','دارل هاف','کوتاه و سبک',0,'todo']]
+   .forEach(([ty,t,by,note,total,stt],i)=>{if(!M.items.some(x=>x.t===t))M.items.push({id:(now+i).toString(36),ty,t,by,note,st:stt,...(total?{total,prog:0}:{})})});
+  put('media',M);put('settings',{...settings(),mediaSeed:1})})();
 (function seedLetter(){const st=settings();if(st.letterSeed)return;const items=bucket(),now=Date.now();
   const L={id:'letter'+now.toString(36),e:'💌',t:'نوشتن نامه به خودم',note:'۲۶ آذر',created:now,done:false,at:null,wk:null,c:'fun'};
   if(today()<='2026-12-17')placeOn(L,'2026-12-17','13:35','fun');
