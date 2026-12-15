@@ -639,7 +639,7 @@ const SPECIAL={
  '2027-03-16':{tag:'🔥 چهارشنبه‌سوری',love:['🔥','چهارشنبه‌سوری','به‌جای کالچر تایم. مراقب ترقه‌ها باش.']},
  '2027-03-22':{tag:'🌕 مون نایت',add:[['20:30','🌕','مون نایت نوروزی','love',MOONN]]}};
 const pDay=k=>+new Intl.DateTimeFormat('en-u-ca-persian',{day:'numeric'}).format(dateOf(k));
-function applySpecial(k,list){if(wdOf(k)===2&&pDay(k)<=7){list=list.filter(x=>x.h!=='fun'&&x.h!=='doc').concat([{id:'smusic',t:'19:30',e:'🎵',l:'آپدیت فلش موزیک (۲ ساعت)',c:'fun',h:'',n:'ماهی یک بار: آهنگ‌های تازه را پیدا کن، لیست‌ها را مرتب کن و روی فلش بریز. تا ۲۱:۳۰.'}])}
+function applySpecial(k,list){if(wdOf(k)===2&&pDay(k)<=7){list=list.filter(x=>x.h!=='fun'&&x.h!=='doc').concat([{id:'smusic',t:'19:30',e:'🎵',l:'به‌روزرسانی موسیقی فلش (۲ ساعت)',c:'fun',h:'',n:'ماهی یک بار: آهنگ‌های تازه را پیدا کن، لیست‌ها را مرتب کن و روی فلش بریز. تا ۲۱:۳۰.'}])}
   const s=SPECIAL[k];if(!s)return list;let L=list.map(x=>({...x}));
   if(s.rm)L=L.filter(x=>!s.rm.some(r=>x.h===r||x.id===r));
   if(s.love){let f=false;L=L.map(x=>{if(x.c!=='love'||f)return x;f=true;return{...x,e:s.love[0],l:s.love[1],n:s.love[2]}})}
@@ -762,7 +762,7 @@ function weekCard(k){const w=weekStartOf(k),l=bucket().filter(x=>x.wk===w&&!plac
   return`<div class="card"><h2>📌 برای این هفته</h2>${l.map(it=>`<div class="bk" style="background:var(--chip)"><button class="t" data-bopen="${it.id}">${it.e} ${esc(it.t)}</button><button class="go" data-bopen="${it.id}">📅 بچین</button></div>`).join('')}</div>`}
 function chakraCard(k){const c=CHAKRA[wdOf(k)],r=(l,v)=>v?`<div class="dr"><span class="di">${l[0]}</span><div><small>${l[1]}</small><p>${esc(v)}</p></div></div>`:'';
   return`<details class="card acc chak" style="--cc:${c.col}"><summary><span class="sw" style="--c:${c.col}" aria-hidden="true"></span><div class="st"><b>${c.e} چاکرای ${c.n} · ${c.cn}</b><small>مانترا ${esc(c.m)} · «${esc(c.sl)}»</small></div><span class="chev" aria-hidden="true"></span></summary>
-   <div class="chakbody" style="--c:${c.col}">${r(['🧘‍♀️','آسانا'],c.a)}${r(['✨','کارهای امروز'],c.d)}${r(['🍎','خوراکی هم‌رنگ'],c.f)}${r(['🌸','رایحه'],c.sc)}${r(['💎','سنگ'],c.st)}${r(['🌊','عنصر'],c.el)}${r(['🗣️','سوتراها'],c.s)}${r(['🙏','هوئوپونوپونو'],c.h)}</div></details>`}
+   <div class="chakbody" style="--c:${c.col}"><p class="note" style="margin:0 0 6px">🕉️ تمرین ذهن‌آگاهی و معنوی شخصی؛ بر پایه‌ی باور، نه توصیه‌ی علمی یا پزشکی.</p>${r(['🧘‍♀️','آسانا'],c.a)}${r(['✨','کارهای امروز'],c.d)}${r(['🍎','خوراکی هم‌رنگ'],c.f)}${r(['🌸','رایحه'],c.sc)}${r(['💎','سنگ'],c.st)}${r(['🌊','عنصر'],c.el)}${r(['🗣️','سوتراها'],c.s)}${r(['🙏','هوئوپونوپونو'],c.h)}</div></details>`}
 function mealCard(k,plan){const ml=MEALS[wdOf(k)],items=plan.filter(x=>x.c==='food'&&!/زنجبیل/.test(x.l)||x.h==='omega'||x.h==='prep'||x.h==='cook');
   const ck=plan.filter(x=>x.h==='cook'||x.h==='prep'),w=wdOf(k);
   const cook=ck.length?ck.map(x=>faT(x.t)+' '+x.l).join(' · '):w===4?'👵 ناهار و شام خانه‌ی مادربزرگ':'🍲 ناهار امروز را دیروز برای دو روز پخته‌ای؛ فقط گرمش کن';
@@ -803,7 +803,7 @@ function todayView(){
    <div class="lab">🌟 بهترین لحظه‌ی امروز چه بود؟</div><textarea class="field" data-day="good">${esc(d.good)}</textarea>
    <div class="lab">📚 امروز چه چیزی یاد گرفتم؟</div><textarea class="field" data-day="learn">${esc(d.learn)}</textarea>
    <div class="lab">🚀 فردا چه چیزی را بهتر انجام بدهم؟</div><textarea class="field" data-day="tomorrow">${esc(d.tomorrow)}</textarea>
-   <div class="lab">📝 هر چیزی که دوست داری ثبت کنی</div><textarea class="field" data-day="note">${esc(d.note)}</textarea>
+   <div class="lab">📝 هر چیزی را که دوست داری، اینجا بنویس</div><textarea class="field" data-day="note">${esc(d.note)}</textarea>
    <div class="lsec"><div class="q" style="margin:0 0 8px">💞 امشب بین ما</div>
     <div class="lmood">${LM.map((e,n)=>`<button data-lm="${n+1}" class="${d.lmood===n+1?'on':''}" aria-pressed="${d.lmood===n+1}" aria-label="حال رابطه ${fa(n+1)} از ۵">${e}</button>`).join('')}</div>
     <div class="lab">🌟 امروز چه چیزی بین ما خوب بود؟</div><textarea class="field" data-day="lgood" placeholder="یک لحظه، یک حرف یا یک کار کوچک">${esc(d.lgood)}</textarea><button class="btn sm" id="toMem" style="margin-top:6px;color:#e11d48">📦 ذخیره در جعبه‌ی خاطرات</button>
@@ -897,10 +897,10 @@ function memHtml(){const L=loveDoc(),t=today(),mem=L.mem.slice().sort((a,b)=>a.k
    ${groups.length?groups.map(([g,ms])=>`<div class="sec">${g}</div><div class="mems">${ms.map(m=>`<div class="mem"><span class="me">${m.e}</span><p>${esc(m.t)}</p><small>${fmt(m.k,{day:'numeric',month:'long'})}</small><button class="mx" data-mdel="${m.id}" aria-label="حذف">×</button></div>`).join('')}</div>`).join(''):'<div class="empty">هنوز خاطره‌ای نیست. شب‌ها هم می‌توانی از بخش «امشب بین ما» خاطره را اینجا ذخیره کنی.</div>'}</div>`}
 function confHtml(){const L=loveDoc();
   return`<div class="wrap"><div class="top"><h1 style="margin:0">🫧 بعد از دلخوری</h1><button class="x" data-close aria-label="بستن">×</button></div>
-   <p class="note" style="margin:10px 0 16px">وقتی آرام‌تر شدی بنویس. این یادداشت فقط برای خودت است.</p>
-   <div class="card">${['۱. چه اتفاقی افتاد؟ (فقط واقعیت)','۲. چه احساسی داشتم؟','۳. به چه چیزی نیاز داشتم؟','۴. سهم خودم چه بود؟','۵. چه می‌خواهم به او بگویم؟'].map((l,n)=>`<div class="lab"${n?'':' style="margin-top:0"'}>${l}</div><textarea class="field" id="c${n+1}"></textarea>`).join('')}
+   <p class="note" style="margin:10px 0 16px">وقتی کمی آرام‌تر شدی، این چند سؤال را مرور کن. لازم نیست همین حالا به همه‌ی آن‌ها پاسخ بدهی. این یادداشت فقط برای خودت است.</p>
+   <div class="card">${['۱. دقیقاً چه اتفاقی افتاد؟','۲. در آن لحظه چه احساسی داشتم؟','۳. چه نیازی در من برآورده نشد؟','۴. من در شکل‌گیری این موقعیت چه نقشی داشتم؟','۵. دوست دارم چه چیزی را با او در میان بگذارم؟'].map((l,n)=>`<div class="lab"${n?'':' style="margin-top:0"'}>${l}</div><textarea class="field" id="c${n+1}"></textarea>`).join('')}
    <button class="pri" id="cSave" style="margin-top:16px;width:100%">ذخیره</button></div>
-   ${L.conf.length?`<div class="sec">قبلی‌ها</div>${L.conf.slice().reverse().map(c=>`<div class="card rev" style="position:relative"><small>${fmt(c.k,{weekday:'long',day:'numeric',month:'long'})}</small>${['چه شد','احساسم','نیازم','سهم من','حرفم'].map((l,n)=>c['f'+(n+1)]?`<p><b>${l}:</b> ${esc(c['f'+(n+1)])}</p>`:'').join('')}<button class="mx" data-cdel="${c.id}" aria-label="حذف">×</button></div>`).join('')}`:''}</div>`}
+   ${L.conf.length?`<div class="sec">قبلی‌ها</div>${L.conf.slice().reverse().map(c=>`<div class="card rev" style="position:relative"><small>${fmt(c.k,{weekday:'long',day:'numeric',month:'long'})}</small>${['چه شد','احساسم','نیاز برآورده‌نشده','نقش من','حرفم با او'].map((l,n)=>c['f'+(n+1)]?`<p><b>${l}:</b> ${esc(c['f'+(n+1)])}</p>`:'').join('')}<button class="mx" data-cdel="${c.id}" aria-label="حذف">×</button></div>`).join('')}`:''}</div>`}
 const openLove=k=>{sheet={kind:'love',page:k};openSheet(k==='mem'?memHtml():confHtml())};
 $('sheet').addEventListener('click',ev=>{if(sheet?.kind!=='love')return;const b=ev.target.closest('button');if(!b||b.hasAttribute('data-close'))return;const L=loveDoc(),re=()=>{const y=$('sheet').scrollTop;$('sheet').innerHTML=sheet.page==='mem'?memHtml():confHtml();$('sheet').scrollTop=y};
   if(b.dataset.me){b.parentElement.querySelectorAll('[data-me]').forEach(x=>x.classList.toggle('on',x===b));return}
@@ -1120,7 +1120,7 @@ function monthView(){
   <div class="daynav"><button class="rnd" id="mNext" aria-label="ماه بعد" ${monOff===0?'disabled':''}>›</button><div class="c"><b>${first.toLocaleDateString('fa-IR-u-ca-persian',{month:'long',year:'numeric'})}</b><small>${monOff===0?'ماه جاری':fa(monOff)+' ماه پیش'} · ${fa(D)} عادت روزانه</small></div><button class="rnd" id="mPrev" aria-label="ماه قبل">‹</button></div>
   <div class="donuts">${donut(monthPct,'#7c3aed','پیشرفت ماه','عادت‌های روزانه')}${donut(weekPct,'#0ea5e9',monOff===0?'این هفته':'هفته‌ی آخر','عادت‌های روزانه')}${donut(wgPct,'#f97316','هدف‌های هفتگی',fa(got)+' از '+fa(need))}</div>
   <div class="card"><h2>📈 روند پیشرفت روزانه ${best[0]!=null?`<small>بهترین روز: ${fa(best[1]+1)}ام با ${fa(best[0])}٪</small>`:''}</h2>${pts.length?`<div class="wave">${wave}</div><div class="wlab"><span>۱</span><span>${fa(Math.ceil(N/2))}</span><span>${fa(N)}</span></div>`:'<div class="empty">هنوز روزی از این ماه ثبت نشده.</div>'}</div>
-  <div class="card"><h2>🗓️ جدول ماه <small>بزن تا تیک بخورد · رنگ‌ها هفته‌ها</small></h2><div class="mscroll">${grid}</div></div>
+  <div class="card"><h2>🗓️ جدول ماه <small>برای ثبت انجام، یک خانه را انتخاب کن · رنگ‌ها = هفته‌ها</small></h2><div class="mscroll">${grid}</div></div>
   <div class="card"><h2>📅 پیشرفت هفته‌ها</h2>${Array.from({length:nW},(_,w)=>{const id=ix.filter(i=>wkI(i)===w),has=id.some(i=>sets[i]),p=pctOf(id);return bar('هفته‌ی '+ORD[w],has?p:0,WC[w%WC.length],has?fa(p)+'٪':'—')}).join('')}</div>
   <div class="card"><h2>🏆 عادت‌های برتر <small>نسبت به هدف ماه</small></h2>${top.length?top.map(x=>bar(x.e+' '+esc(x.l),x.n/x.tg*100,(CAT[x.c]||CAT.rest)[1],fa(Math.round(x.n/x.tg*100))+'٪')).join(''):'<div class="empty">هنوز چیزی ثبت نشده.</div>'}</div>
   <div class="card"><h2>🌱 بیشتر حواست باشد</h2>${weak.map(x=>bar(x.e+' '+esc(x.l),x.n/x.tg*100,'var(--m2)',fa(x.n)+'/'+fa(x.tg))).join('')}</div>
@@ -1228,11 +1228,11 @@ function sleepCard(ks,dm){
   const good=[],bad=[];ks.forEach(k=>{const q=dayDoc(k).sleep.q;if(!q||!dm.has(k))return;if(q>=4)good.push(dm.get(k));else if(q<=2)bad.push(dm.get(k))});
   const av=a=>a.reduce((x,y)=>x+y,0)/a.length;
   let ins='';if(good.length&&bad.length){const g=av(good),b=av(bad);ins=`<div class="insight">💡 روزهایی که خوب خوابیدی، میانگین حالت <b>${fa(g.toFixed(1))}</b> از ۵ بود؛ روزهایی که بد خوابیدی <b>${fa(b.toFixed(1))}</b>.</div>`}
-  else if(withQ.length>=3)ins=`<div class="insight">💡 چند روز دیگر خواب و حال را ثبت کن تا ببینی خواب چقدر روی حالت اثر دارد.</div>`;
+  else if(withQ.length>=3)ins=`<div class="insight">💡 چند روز دیگر خواب و حال را چند روز ثبت کن تا ارتباط کیفیت خواب و حال روزانه را ببینی.</div>`;
   const fc={};rows.forEach(([,s])=>s.f.forEach(f=>fc[f]=(fc[f]||0)+1));const topF=Object.entries(fc).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const fl=topF.length?`<div class="lab" style="margin-top:14px">بیشترین اثر روی خوابت (۳۰ روز)</div>${topF.map(([f,c])=>`<div class="hrow"><span>${esc((SFACT.find(x=>x[0]===f)||[,f])[1])}</span><div class="hbar"><span style="width:${c/Math.max(withQ.length,withD.length,1)*100}%;background:var(${SFACT_POS.has(f)?'--m5':'--m2'})"></span></div><b>${fa(c)}</b></div>`).join('')}`:'';
   return`<div class="card"><h2>😴 خواب <small>۳۰ روز اخیر</small></h2>
-   <div class="big"><div><b>${durShort(avgD)}</b><small>میانگین مدت</small></div><div><b>${avgQ?SLEEPQ[Math.round(avgQ)][1]+' '+fa(avgQ.toFixed(1)):'—'}</b><small>میانگین کیفیت از ۵</small></div><div><b>${fa(Math.max(withD.length,withQ.length))}</b><small>شب ثبت‌شده</small></div></div>
+   <div class="big"><div><b>${durShort(avgD)}</b><small>میانگین مدت</small></div><div><b>${avgQ?SLEEPQ[Math.round(avgQ)][1]+' '+fa(avgQ.toFixed(1)):'—'}</b><small>میانگین کیفیت از ۵</small></div><div><b>${fa(new Set([...withD,...withQ].map(([k])=>k)).size)}</b><small>شب ثبت‌شده</small></div></div>
    <div class="lab">۱۴ شب اخیر · ارتفاع = مدت خواب، رنگ = کیفیت</div>
    <div class="sbars"><div class="goal" style="bottom:${18+Math.round(480/H*120)}px"><span>۸ ساعت</span></div>${bars}</div>
    ${ins}${fl}</div>`}
@@ -1263,7 +1263,7 @@ function statsView(){
   <div class="card"><div class="mhead"><button class="rnd" id="cNext" aria-label="ماه بعد" ${calOff===0?'disabled':''}>›</button><b>${first.toLocaleDateString('fa-IR-u-ca-persian',{month:'long',year:'numeric'})}</b><button class="rnd" id="cPrev" aria-label="ماه قبل">‹</button></div>
   <div class="cal">${['ش','ی','د','س','چ','پ','ج'].map(w=>`<span class="wd">${w}</span>`).join('')}${'<span></span>'.repeat((first.getDay()+1)%7)}${days.map(k=>{const v=dm.get(k);return`<button data-k="${k}" class="${k===t?'t':''}" ${k>t?'disabled':''} style="${v?`background:var(${MOODS[Math.round(v)][1]});color:#fff;font-weight:800`:''}" aria-label="${fmt(k,{day:'numeric',month:'long'})}${v?' · '+MOODS[Math.round(v)][0]:''}">${fa(pparts(dateOf(k)).day)}</button>`}).join('')}</div>
   <div class="legend">${[5,4,3,2,1].map(n=>`<span><i style="background:var(${MOODS[n][1]})"></i>${MOODS[n][0]}</span>`).join('')}</div>
-  <p class="note">روی هر روز بزن تا حال‌های آن روز را ببینی.</p>
+  <p class="note">برای دیدن حال‌های یک روز، آن روز را انتخاب کن.</p>
   <div id="cDay"></div></div>
   <div class="big"><div><b>${fa(avg.length)}</b><small>روز با ثبت حال (این ماه)</small></div><div><b>${avg.length?fa((avg.reduce((a,b)=>a+b,0)/avg.length).toFixed(1)):'—'}</b><small>میانگین حال از ۵</small></div><div><b>${fa(es.length)}</b><small>ثبت در ۳۰ روز</small></div></div>
   ${sleepCard(ks,dm)}
@@ -1271,7 +1271,7 @@ function statsView(){
   <div class="card"><h2>📈 نمودار حال <small>۳۰ روز اخیر</small></h2>${md.length?'<div class="fig" id="chart"><svg></svg></div>':'<div class="empty">بعد از چند بار ثبت حال، نمودار اینجا نشان داده می‌شود.</div>'}</div>
   <div class="card"><h2>😊 حال‌ها چند بار؟</h2>${[5,4,3,2,1].map(n=>`<div class="hrow"><span style="display:flex;align-items:center;gap:6px">${face(n,20)}${MOODS[n][0]}</span><div class="hbar"><span style="width:${es.length?cnt[n]/es.length*100:0}%;background:var(${MOODS[n][1]})"></span></div><b>${fa(cnt[n])}</b></div>`).join('')}</div>
   <div class="card"><h2>🏆 پرتکرارترین‌ها <small>چند روز از ۳۰ روز</small></h2>${top.length?top.map(([a,c])=>`<div class="hrow"><span>${esc(actLabel(a))}</span><div class="hbar"><span style="width:${c/30*100}%;background:${NEGSET.has(a)?'var(--m1)':'var(--m5)'}"></span></div><b>${fa(c)}</b></div>`).join(''):'<div class="empty">هنوز چیزی ثبت نشده.</div>'}</div>
-  <div class="card"><h2>💡 چه چیزی حالم را بهتر می‌کند؟</h2>${effL.length?'<p class="note" style="margin:0 0 8px">میانگین حال روزهایی که این کار را کردی، در مقایسه با روزهایی که نکردی.</p>'+effL.map(([a,v])=>`<div class="hrow"><span>${esc(actLabel(a))}</span><div class="hbar"><span style="width:${Math.min(Math.abs(v)/2*100,100)}%;background:var(${v>=0?'--m5':'--m1'})"></span></div><b>${v>=0?'+':'−'}${fa(Math.abs(v).toFixed(1))}</b></div>`).join(''):'<div class="empty">برای این بخش، چند روز ثبت حال لازم است.</div>'}</div>
+  <div class="card"><h2>💡 چه فعالیت‌هایی با حال بهتر همراه بوده‌اند؟</h2>${effL.length?'<p class="note" style="margin:0 0 8px">میانگین حال در روزهایی که این فعالیت را انجام دادی، در مقایسه با روزهایی که انجام ندادی. این مقایسه لزوماً رابطه‌ی علت و معلولی را نشان نمی‌دهد.</p>'+effL.map(([a,v])=>`<div class="hrow"><span>${esc(actLabel(a))}</span><div class="hbar"><span style="width:${Math.min(Math.abs(v)/2*100,100)}%;background:var(${v>=0?'--m5':'--m1'})"></span></div><b>${v>=0?'+':'−'}${fa(Math.abs(v).toFixed(1))}</b></div>`).join(''):'<div class="empty">برای این بخش، چند روز ثبت حال لازم است.</div>'}</div>
   ${NATIVE?nativeRemCard():webRemCard()}
   <div class="card"><h2>💾 پشتیبان‌گیری</h2>
    <p class="note" style="margin:0 0 10px">همه‌ی نوشته‌هایت فقط روی همین گوشی ذخیره می‌شوند. هر هفته یک فایل پشتیبان بگیر و جای امنی نگهش دار. «وارد کردن فایل» هم فایل پشتیبان را برمی‌گرداند و هم فایل برنامه‌ای را که برایت آماده شده.</p>
@@ -1296,10 +1296,10 @@ async function doBackup(){
 $('restoreFile').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;
   try{const j=JSON.parse(await f.text()),list=Array.isArray(j)?j:j.docs;if(!Array.isArray(list))throw 0;let n=0;
     list.forEach(([id,v])=>{if(typeof id!=='string'||!v||typeof v!=='object')return;const l=docs.get(id);if(!l||(v.updated||0)>=(l.updated||0)){docs.set(id,v);n++;if(db)put(id,v)}});
-    saveLocal();refresh();toast(`✓ ${fa(n)} مورد وارد شد`)}catch(e){toast('این فایل برای ژورنال نیست')}});
+    saveLocal();refresh();toast(`✓ ${fa(n)} مورد از فایل پشتیبان بازیابی شد.`)}catch(e){toast('این فایل، پشتیبان ژورنال نیست. فایل ‎.json‎ای را انتخاب کن که با «گرفتن فایل پشتیبان» ساخته‌ای.')}});
 $('v-stats').addEventListener('change',ev=>{if(!NATIVE)return;const on=ev.target.dataset.ron,rt=ev.target.dataset.rt;if(!on&&!rt)return;const l=remList(),r=l.find(x=>x.id==(on||rt));if(!r)return;
   if(on){r.on=ev.target.checked;if(r.on&&!NATIVE.notifAllowed())NATIVE.askNotif()}else if(ev.target.value)r.t=ev.target.value;
-  saveRem(l);toast(r.on?`⏰ هر روز ساعت ${faT(r.t)} یادت می‌اندازم`:'یادآور خاموش شد')});
+  saveRem(l);toast(r.on?`⏰ یادآور ساعت ${faT(r.t)} روشن شد.`:'یادآور خاموش شد.')});
 $('v-stats').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.id==='remNotif'&&NATIVE){NATIVE.askNotif();if(NATIVE.openNotifSettings)setTimeout(()=>!NATIVE.notifAllowed()&&NATIVE.openNotifSettings(),600);return}
   if(b.id==='remBat'&&NATIVE){NATIVE.askBattery();return}
