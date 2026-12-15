@@ -54,4 +54,4 @@ jobs:
           cp android/app/build/outputs/apk/release/app-release.apk mona-journal.apk
           gh release create "v1.0.${{ github.run_number }}" mona-journal.apk \
             --title "ژورنال مونا ۱.۰.${{ github.run_number }}" \
-            --notes "برای نصب، فایل mona-journal.apk را روی گوشی دانلود و باز کن." --latest
+            --notes "نصب یا آپدیت نسخه‌ی اندروید: فایل mona-journal.apk را روی گوشی دانلود و باز کن. داده‌های قبلی پاک نمی‌شوند. نسخه‌ی وب (PWA) جداست و راهنمایش در README آمده است." --latest
