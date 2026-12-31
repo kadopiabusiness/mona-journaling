@@ -88,7 +88,12 @@ function statsView(){
   let d=new Date(now);d.setDate(d.getDate()-calOff*31-tp.day-3);for(let g=0;g<80;g++){const p=pparts(d);if(p.year===y&&p.month===m&&p.day===1)break;d.setDate(d.getDate()+1)}
   const first=new Date(d),days=[];while(pparts(d).month===m){days.push(keyOf(d));d.setDate(d.getDate()+1)}
   const avg=days.map(k=>dm.get(k)).filter(Boolean);
-  $('v-stats').innerHTML=`<div class="top"><h1>📊 آمار</h1><button class="btn sm" id="goSet">⚙️ تنظیمات</button></div>
+  $('v-stats').innerHTML=`<div class="top"><h1>🙂 ${myName()?esc(myName()):'من'}</h1></div>
+  <div class="card"><h2>🧭 هدف‌های من</h2>${goalChips()}</div>
+  <button class="card hit" id="goSet"><span>⚙️</span><div><b>تنظیمات</b><small>یادآورها، بخش‌های امروز، رمز و ظاهر</small></div></button>
+  <button class="card hit" id="goBak"><span>💾</span><div><b>پشتیبان</b><small>${settings().lastBackup?'آخرین بار '+fmt(keyOf(new Date(settings().lastBackup)),{day:'numeric',month:'long'}):'هنوز پشتیبان نگرفته‌ای'}</small></div></button>
+  ${skyCard(t)}
+  <div class="sec">📊 آمار</div>
   ${weekReport(dm)}
   <div class="card"><div class="mhead"><button class="rnd" id="cNext" aria-label="ماه بعد" ${calOff===0?'disabled':''}>›</button><b>${first.toLocaleDateString('fa-IR-u-ca-persian',{month:'long',year:'numeric'})}</b><button class="rnd" id="cPrev" aria-label="ماه قبل">‹</button></div>
   <div class="cal">${['ش','ی','د','س','چ','پ','ج'].map(w=>`<span class="wd">${w}</span>`).join('')}${'<span></span>'.repeat((first.getDay()+1)%7)}${days.map(k=>{const v=dm.get(k);return`<button data-k="${k}" class="${k===t?'t':''}" ${k>t?'disabled':''} style="${v?`background:var(${MOODS[Math.round(v)][1]});color:#fff;font-weight:800`:''}" aria-label="${fmt(k,{day:'numeric',month:'long'})}${v?' · '+MOODS[Math.round(v)][0]:''}">${fa(pparts(dateOf(k)).day)}</button>`}).join('')}</div>
@@ -186,6 +191,7 @@ $('v-stats').addEventListener('click',ev=>{const b=ev.target.closest('button');i
   if(b.id==='remBat'&&NATIVE){NATIVE.askBattery();return}
   if(b.id==='remTest'&&NATIVE){if(!NATIVE.notifAllowed()){NATIVE.askNotif();return}NATIVE.testNotif();return}
   if(b.dataset.rem){const r=rems().find(x=>x.id==b.dataset.rem);if(r)open(remindUrl(r),'_blank','noopener');return}
+  if(b.id==='goBak')return doBackup();
   if(b.id==='goSet'){accState.set=true;const c=$('setCard');c.open=true;return c.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
   if(b.id==='remAdd')return openRem(0);if(b.dataset.redit)return openRem(+b.dataset.redit);
   if('th'in b.dataset){setSettings({theme:b.dataset.th});applyTheme();return rerender()}if(b.id==='lockSet')return openLockSet();if(b.id==='tourGo')return tour();
